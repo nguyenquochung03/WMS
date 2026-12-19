@@ -24,6 +24,7 @@ Khi build, Vite in cảnh báo `can't be bundled without type="module"` và `doe
 
 ## Triển khai
 
+- **GitHub Pages (tự động)**: mỗi lần push lên `main`, workflow `.github/workflows/deploy.yml` build bằng Vite và đăng lên https://nguyenquochung03.github.io/WMS/. Lần đầu cần bật: *Settings → Pages → Source: GitHub Actions*.
 - **Vercel / Netlify**: chọn framework *Vite*, build command `npm run build`, output `dist`.
 - **GitHub Pages hoặc máy chủ web công ty**: đưa nội dung thư mục `dist/` lên. `vite.config.js` đặt `base: './'` nên chạy được cả ở đường dẫn con như `/WMS/`.
 
