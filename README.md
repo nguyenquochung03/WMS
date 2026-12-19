@@ -20,19 +20,19 @@ npm run build     # build ra thư mục dist/
 npm run preview   # xem bản build
 ```
 
-Khi build, Vite in cảnh báo `can't be bundled without type="module"` và `doesn't exist at build time` cho các file trong `public/`. Đây là chủ ý: code viết dạng script thường, Vite giữ nguyên và chép sang `dist/`.
+Khi build, Vite in cảnh báo `can't be bundled without type="module"`. Đây là chủ ý: code viết dạng script thường, `vite.config.js` chép nguyên `css/`, `js/`, `assets/` sang `dist/`.
 
 ## Triển khai
 
-- **GitHub Pages (tự động)**: mỗi lần push lên `main`, workflow `.github/workflows/deploy.yml` build bằng Vite và đăng lên https://nguyenquochung03.github.io/WMS/. Lần đầu cần bật: *Settings → Pages → Source: GitHub Actions*.
+- **GitHub Pages**: https://nguyenquochung03.github.io/WMS/ – phục vụ thẳng từ nhánh `main` (thư mục gốc), không cần build. Mỗi lần push, khoảng 1 phút sau trang tự cập nhật.
 - **Vercel / Netlify**: chọn framework *Vite*, build command `npm run build`, output `dist`.
-- **GitHub Pages hoặc máy chủ web công ty**: đưa nội dung thư mục `dist/` lên. `vite.config.js` đặt `base: './'` nên chạy được cả ở đường dẫn con như `/WMS/`.
+- **Máy chủ web công ty**: đưa nội dung thư mục `dist/` (hoặc chính thư mục gốc) lên. `vite.config.js` đặt `base: './'` nên chạy được cả ở đường dẫn con như `/WMS/`.
 
 ## Cấu trúc
 
 ```
 index.html            trang chính
-public/
+.nojekyll             để GitHub Pages phục vụ file nguyên trạng
   css/                app.css (giao diện chung), trace.css (truy xuất), present.css (trình chiếu)
   js/
     data.js           danh mục & dữ liệu mẫu
