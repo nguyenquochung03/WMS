@@ -1,0 +1,15 @@
+{
+  "name": "wms-ecotech2a",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ECOTECH 2A – Hệ thống quản lý kho vật tư & thành phẩm (WMS) – bản trình bày v1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

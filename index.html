@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECOTECH 2A · Hệ thống quản lý kho vật tư & thành phẩm (WMS) – Bản trình bày v1</title>
+<meta name="claude:search" content="Bản trình bày và hệ thống quản lý kho vật tư và kho thành phẩm (WMS) thao tác được, kèm chế độ trình chiếu động. Người xem bấm qua nhập kho, xuất kho, tồn kho, sơ đồ kho, kiểm kê, chất lượng, truy xuất nguồn gốc EUDR, báo cáo và lộ trình triển khai. Giao diện menu ngang xanh lá, dữ liệu mẫu, giống phần mềm ERP kho và phần mềm quản lý kho cao su.">
+<link rel="icon" type="image/png" sizes="100x100" href="assets/logo-ecotech2a.png">
+<link rel="apple-touch-icon" href="assets/logo-ecotech2a.png">
+<meta name="theme-color" content="#075c39">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/trace.css">
+<link rel="stylesheet" href="css/present.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo"><img src="assets/logo-ecotech2a.png" alt="ECOTECH 2A"></div>
+    <div><b class="brand-eco"><span class="e1">ECO</span><span class="e2">TECH 2A</span></b><small>Hệ thống quản lý kho vật tư & thành phẩm (WMS)</small></div>
+  </div>
+  <div class="top-right">
+    <div class="chip-glass"><i class="fa-regular fa-calendar"></i><div><b id="clockD"></b><small id="clockT"></small></div></div>
+    <div class="dd" id="ddWh"></div>
+    <div class="dd dd-user" id="ddRole"></div>
+    <button class="btn-present" onclick="Present.open()"><i class="fa-solid fa-display"></i>TRÌNH CHIẾU</button>
+  </div>
+</header>
+
+<nav class="menu"><div class="menu-inner" id="menu"></div></nav>
+
+<main class="content">
+  <div class="crumb" id="crumb"></div>
+  <div id="pages"></div>
+</main>
+
+<footer class="footer">
+  <img src="assets/logo-ecotech2a.png" alt="" style="height:18px;vertical-align:middle;margin-right:6px" onerror="this.remove()">
+  © 2026 CÔNG NGHỆ ĐƯỢC PHÁT TRIỂN BỞI <span class="e1">ECO</span><span class="e2">TECH 2A</span>, JSC
+  <span class="muted" style="font-weight:600;margin-left:8px">· Bản trình bày v1 – dữ liệu mẫu</span>
+</footer>
+
+<div class="modal" id="modal"><div class="mbox"><div class="mhead"><h3 id="mTitle"></h3><button class="xbtn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div><div class="mbody" id="mBody"></div></div></div>
+<div class="toasts" id="toasts"></div>
+<button class="fab-scan" onclick="scanOpen()" title="Quét mã vạch / QR"><i class="fa-solid fa-qrcode"></i><span>Quét mã</span></button>
+
+<script src="js/data.js"></script>
+<script src="js/codes.js"></script>
+<script src="js/app.js"></script>
+<script src="js/app2.js"></script>
+<script src="js/app3.js"></script>
+<script src="js/docs.js"></script>
+<script src="js/trace.js"></script>
+<script src="js/embed.js"></script>
+<script src="js/present.js"></script>
+</body>
+</html>
