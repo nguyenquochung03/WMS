@@ -133,7 +133,7 @@ function rcLabels(id){
 
 /* ---------------- QUÉT MÃ ---------------- */
 let SCAN_LOG=[];
-function scanParse(v){v=String(v||'').trim();if(v.startsWith('DLR-WMS|')){const p=v.split('|');return {kind:p[1],id:p[2],raw:v}}return {kind:null,id:v,raw:v}}
+function scanParse(v){v=String(v||'').trim();if(v.startsWith('E2A-WMS|')){const p=v.split('|');return {kind:p[1],id:p[2],raw:v}}return {kind:null,id:v,raw:v}}
 function scanOpen(){
   const lot=(S.stock.find(l=>isTP(l.item)&&l.status==='ok'&&l.lot)||{}).lot;const pr=(S.receipts.find(r=>r.status!=='done')||S.receipts[0]).id;const pi=(S.issues.find(i=>i.type==='BAN'&&i.container)||S.issues[0]);
   const samples=[[Codes.payload('PN',pr,[]),'fa-file-import','Phiếu nhập '+pr],[Codes.payload('LOT',lot,[]),'fa-cubes','Tem lô '+lot],[Codes.payload('CELL','PA-01',['TPNM']),'fa-table-cells','Tem ô PA-01'],['NPK-16-16-8','fa-barcode','Mã vạch hàng NPK'],[Codes.payload('PX',pi.id,[]),'fa-file-export','Phiếu xuất '+pi.id],[pi.container||'SO-2026-018','fa-box','Container '+(pi.container||'')]];

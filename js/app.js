@@ -1,5 +1,5 @@
 /* =========================================================
-   DAKLAORUCO WMS v1 – LÕI ỨNG DỤNG
+   ECOTECH 2A WMS v1 – LÕI ỨNG DỤNG
    (trạng thái, phân quyền, điều hướng, Trang chủ, Nhập kho, Xuất kho)
    ========================================================= */
 'use strict';
@@ -39,8 +39,9 @@ function moneyShort(usd){
 
 /* ---------------- lưu trữ ---------------- */
 function load(){
-  try{const raw=localStorage.getItem(STORE_KEY);if(raw){const o=JSON.parse(raw);if(o&&o.ver===4){S=o;return false}}}catch(e){}
+  try{const raw=localStorage.getItem(STORE_KEY);if(raw){const o=JSON.parse(raw);if(o&&o.ver===5){S=o;return false}}}catch(e){}
   S=seedData();S.items=clone(ITEMS);
+  if(typeof eqSeed==='function')eqSeed(S);
   S.issues.filter(i=>['approved','picked','packed'].includes(i.status)).forEach(i=>allocate(i,true));
   save();return true;
 }
@@ -144,6 +145,18 @@ function openModal(title, body, opts={}){
   const upd=()=>{box.classList.toggle('scrolled',b.scrollTop>4);box.classList.toggle('at-end',b.scrollTop+b.clientHeight>=b.scrollHeight-4)};
   b.onscroll=upd;requestAnimationFrame(upd);
 }
+const APP_URL='https://nguyenquochung03.github.io/WMS/';
+function linkQR(){
+  openModal('<i class="fa-solid fa-mobile-screen"></i>Quét QR để mở hệ thống trên điện thoại',`
+  <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center">
+   <div style="padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff">${Codes.qr(APP_URL,240)}</div>
+   <div style="max-width:300px;line-height:1.6">
+    <p style="margin:0 0 8px">Mở camera điện thoại hoặc Zalo, quét mã để tự trải nghiệm hệ thống ngay trên máy của mình.</p>
+    <p style="margin:0 0 12px"><a class="mono fw7" href="${APP_URL}" target="_blank" rel="noopener">${APP_URL}</a></p>
+    <button class="btn out sm" onclick="navigator.clipboard&&navigator.clipboard.writeText(APP_URL).then(()=>toast('Đã sao chép đường dẫn'))"><i class="fa-regular fa-copy"></i>Sao chép link</button>
+    <p class="muted" style="margin:12px 0 0;font-size:12px">Dữ liệu mẫu lưu riêng trên từng máy – thao tác thử trên điện thoại không ảnh hưởng máy trình chiếu.</p>
+   </div></div>`,{w:640});
+}
 function closeModal(){$('#modal').classList.remove('open')}
 function st(map, k){const v=map[k]||[k,'gray'];return `<span class="st ${v[1]}">${v[0]}</span>`}
 function empty(t){return `<div class="empty"><i class="fa-regular fa-folder-open"></i>${t||'Không có dữ liệu !'}</div>`}
@@ -180,7 +193,8 @@ const GUIDES = {
   report:{t:'Báo cáo',p:'Số liệu điều hành tự động – không cần tổng hợp Excel cuối tháng.',s:['KPI: độ chính xác tồn, COA, EUDR, đúng hạn','Nhập – xuất – tồn theo kỳ, xuất CSV','Giá trị tồn theo kho, theo nhóm, phân tích ABC','Lịch gửi báo cáo định kỳ'],n:['Mọi số liệu tính từ chứng từ đã duyệt']},
   master:{t:'Danh mục',p:'Chuẩn hóa dữ liệu gốc – nền tảng để hệ thống chạy đúng.',s:['Nhóm hàng (12 nhóm) và mặt hàng','Đơn vị & quy đổi (bành, pallet, kg khô latex)','Vị trí / ô có mã QR','Nguồn cung – vùng trồng','Tiêu chuẩn chất lượng','Kỳ tồn đầu: nhập tồn đầu niên vụ từ file'],n:['Mã hàng: chữ in hoa không dấu, số và gạch ngang','Kho / ô đang có tồn thì không được xóa']},
   system:{t:'Hệ thống',p:'Phân quyền, luồng duyệt, tích hợp và nhật ký – đảm bảo kiểm soát nội bộ.',s:['Ma trận quyền theo vai trò','Cấu hình luồng duyệt theo loại chứng từ','Theo dõi kết nối với cân, KCS, sản xuất, WebGIS, kế toán','Nhật ký thao tác không thể xóa','Cấu hình tiền tệ, ngưỡng duyệt, cảnh báo'],n:['Đổi vai trò ở góc phải để thấy quyền thay đổi ngay']},
-  roadmap:{t:'Lộ trình áp dụng',p:'Đưa hệ thống vào vận hành thật trong khoảng 17 tuần, mở rộng tích hợp ở tháng thứ 5–6.',s:['Khảo sát & chốt yêu cầu','Cấu hình & chuẩn hóa danh mục','Nhập tồn đầu kỳ & dán QR ô','Đào tạo theo vai trò & UAT','Chạy song song','Go-live & hỗ trợ sát','Mở rộng tích hợp'],n:['Đây là đề xuất, sẽ tinh chỉnh sau khảo sát thực tế tại DAKLAORUCO']}
+  equip:{t:'Thiết bị – Tài sản',p:'Nhìn vào một dây chuyền là biết ngay có những thiết bị, động cơ nào, phụ tùng nào sắp đến hạn thay, định mức bao nhiêu và trong kho còn bao nhiêu để thay.',s:['Dây chuyền: chọn dây chuyền (3L, SVR10, Ly tâm, Chung) → xem theo công đoạn, bấm thiết bị để mở chi tiết','Thiết bị & động cơ: danh sách toàn nhà máy, lọc theo trạng thái, cố định / thay thế','Phụ tùng: % giờ chạy so với tuổi thọ, tồn kho sẵn có, bấm Yêu cầu thay để tạo phiếu xuất BT','Định mức: tiêu hao thực tế theo tháng so với QĐ 31/QĐ-HĐQTCSVN','Tài sản – CCDC, BHLĐ, Kiểm định: tài sản nông trường / văn phòng, cấp phát bảo hộ, lịch kiểm định'],n:['Phụ tùng nằm trong kho là hàng tồn kho; khi lắp vào máy thì trở thành bộ phận của thiết bị và được theo dõi theo giờ chạy','Động cơ được quản lý riêng theo số serial vì có thể tháo ra quấn lại và lắp sang máy khác','Dữ liệu thiết bị lấy theo bản vẽ mẫu dây chuyền Phú Riềng, sẽ thay bằng số liệu thực tế sau khảo sát']},
+  roadmap:{t:'Lộ trình áp dụng',p:'Đưa hệ thống vào vận hành thật trong khoảng 17 tuần, mở rộng tích hợp ở tháng thứ 5–6.',s:['Khảo sát & chốt yêu cầu','Cấu hình & chuẩn hóa danh mục','Nhập tồn đầu kỳ & dán QR ô','Đào tạo theo vai trò & UAT','Chạy song song','Go-live & hỗ trợ sát','Mở rộng tích hợp'],n:['Đây là đề xuất, sẽ tinh chỉnh sau khảo sát thực tế tại kho']}
 };
 function openGuide(k){
   const g=GUIDES[k];if(!g)return;
@@ -200,6 +214,7 @@ const PAGES = [
   {id:'stock',name:'Tồn kho',ico:'fa-boxes-stacked'},
   {id:'map',name:'Sơ đồ kho',ico:'fa-map-location-dot'},
   {id:'count',name:'Kiểm kê',ico:'fa-clipboard-check'},
+  {id:'equip',name:'Thiết bị – Tài sản',ico:'fa-gears'},
   {id:'qc',name:'Chất lượng',ico:'fa-flask'},
   {id:'trace',name:'Truy xuất',ico:'fa-route'},
   {id:'report',name:'Báo cáo',ico:'fa-chart-column'},
@@ -298,7 +313,8 @@ RENDER.home = function(){
   return `
   <div class="hero">
     <div class="hero-main">
-      <div class="eb">HỆ THỐNG QUẢN LÝ KHO VẬT TƯ & KHO THÀNH PHẨM · DAKLAORUCO</div>
+      <div class="hero-qr" onclick="linkQR()" title="Mở hệ thống trên điện thoại">${Codes.qr(APP_URL,92)}<small><i class="fa-solid fa-mobile-screen"></i> Quét để mở<br>trên điện thoại</small></div>
+      <div class="eb">HỆ THỐNG QUẢN LÝ KHO VẬT TƯ & KHO THÀNH PHẨM · ECOTECH 2A</div>
       <h2>Một nền tảng cho 3 kho – 9 vai trò – truy xuất tới từng lô hàng</h2>
       <p>Từ bao phân bón ở nông trường sầu riêng, can axit ở nhà máy đến từng bành SVR 3L trong container xuất khẩu: mọi biến động đều có chứng từ, có người chịu trách nhiệm và có thể truy ngược về vùng trồng.</p>
       <div class="flow5" style="margin-top:6px">${flow.map(f=>`<button onclick="${call('go',f[3])}"><i class="n">${f[0]}</i><b>${f[1]}</b><span>${f[2]}</span></button>`).join('')}</div>

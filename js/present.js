@@ -1,5 +1,5 @@
 /* =========================================================
-   DAKLAORUCO WMS v1 – TRÌNH CHIẾU ĐỘNG
+   ECOTECH 2A WMS v1 – TRÌNH CHIẾU ĐỘNG
    Khung theo "Slide chiếu" nhà máy số của Ecotech 2A:
    sơ đồ luồng phía trên · khung minh họa động · khung chi tiết (Điểm nhấn + Nhập liệu)
    tự chạy, dừng/chạy, quay lại/tiếp theo, chương, phím tắt, vuốt, toàn màn hình
@@ -35,7 +35,7 @@ const Present = (() => {
      return `<div class="sc-grid sc-g3">${WAREHOUSES.map((w,i)=>`<div class="whc w${i+1}" style="${D(i,.2,.25)}"><i class="fa-solid ${w.ico} big"></i><b>${esc(w.name)}</b><small>${esc(w.place)}</small><div class="n">${cu(n(w.id))} <small style="display:inline;font-size:13px">mã hàng · ${c(w.id)} ô</small></div></div>`).join('')}</div>
      <div class="modchips">${['Nhập kho','Xuất kho','Tồn kho','Sơ đồ kho','Kiểm kê','Điều chuyển','Vật tư – hóa chất','KCS & COA','Bồn latex','Truy xuất EUDR','Báo cáo','Phân quyền & nhật ký'].map((m,i)=>`<span style="${D(i,1,.08)}">M${i+1} · ${m}</span>`).join('')}</div>
      <div class="roles">${ROLES.map((r,i)=>`<span style="${D(i,2,.07)}"><i class="fa-solid ${r.ico}"></i>${esc(r.name)}</span>`).join('')}</div>`},
-   points:[['Thiết kế theo nghiệp vụ DAKLAORUCO','Vật tư nông trường sầu riêng, vật tư nhà máy, thành phẩm SVR & latex'],['Giao diện quen thuộc','Cùng phong cách các hệ thống kho Ecotech 2A đang vận hành'],['Phân quyền thật theo vai trò & kho','Mỗi người chỉ thấy và làm đúng phần việc của mình']],
+   points:[['Thiết kế theo nghiệp vụ ngành cao su','Vật tư nông trường sầu riêng, vật tư nhà máy, thành phẩm SVR & latex'],['Giao diện quen thuộc','Cùng phong cách các hệ thống kho Ecotech 2A đang vận hành'],['Phân quyền thật theo vai trò & kho','Mỗi người chỉ thấy và làm đúng phần việc của mình']],
    fields:[['Kho','NT Sầu riêng · Vật tư NM · Thành phẩm'],['Nhóm hàng','12 nhóm chuẩn hóa'],['Vai trò','9 vai trò'],['Thiết bị','PC · điện thoại · máy in QR']],
    try:{page:'system',tab:'role',label:'Xem ma trận phân quyền'}},
 
@@ -168,7 +168,7 @@ const Present = (() => {
    scene:()=>`<div class="fx"><div class="t" style="${D(0,.2,.3)}"><small>Chênh lệch</small><b class="red">−1</b><small>can axit</small></div><span class="op" style="${D(1,.2,.3)}">×</span><div class="t" style="${D(2,.2,.3)}"><small>Đơn giá</small><b>38</b><small>USD</small></div><span class="op" style="${D(3,.2,.3)}">=</span><div class="t res" style="${D(4,.2,.3)};border-color:#f59e0b;background:#fffbeb"><small>Giá trị lệch</small><b>38 USD</b><small>≤ ngưỡng 100 USD</small></div></div>
      <div class="sc-grid sc-g2" style="margin-top:6px"><div class="whc w2" style="${D(0,1.6,.3)}"><i class="fa-solid fa-user-tie big"></i><b>≤ 100 USD → Trưởng kho</b><small>Duyệt trên điện thoại, ghi lý do</small></div><div class="whc w3" style="${D(1,1.6,.3)}"><i class="fa-solid fa-crown big"></i><b>&gt; 100 USD → Ban Giám đốc</b><small>Kèm biên bản, ảnh chụp</small></div></div>
      <div style="text-align:center;margin-top:14px"><span class="verdict" style="--d:2.6s"><i class="fa-solid fa-stamp"></i> ĐÃ DUYỆT · ĐỘ CHÍNH XÁC 99,4%</span></div>`,
-   points:[['Ngưỡng cấu hình được','Theo chính sách kiểm soát nội bộ DAKLAORUCO'],['Hệ thống chặn duyệt vượt quyền','Trưởng kho không thể duyệt lệch lớn'],['Độ chính xác tồn kho thành KPI','Theo dõi theo tuần, theo kho']],
+   points:[['Ngưỡng cấu hình được','Theo chính sách kiểm soát nội bộ của đơn vị'],['Hệ thống chặn duyệt vượt quyền','Trưởng kho không thể duyệt lệch lớn'],['Độ chính xác tồn kho thành KPI','Theo dõi theo tuần, theo kho']],
    fields:[['Giá trị lệch','38 USD'],['Ngưỡng','100 USD'],['Người duyệt','Trưởng kho'],['Độ chính xác','99,4 %']],
    try:{page:'count',tab:'approve',label:'Thử duyệt chênh lệch'}},
   {id:'ks-code',lane:'ks',node:{name:'Chứng từ · QR',sub:'mã vạch',icon:'fa-qrcode'},
@@ -189,6 +189,32 @@ const Present = (() => {
    fields:[['Chứng từ','PN · PX · CO · KK · COA'],['Lưu vết','Người – giờ – thiết bị'],['Xóa / sửa','Không cho phép'],['Xuất dữ liệu','CSV']],
    try:{page:'stock',tab:'ledger',label:'Xem thẻ kho thật'}},
 
+  /* ===== THIẾT BỊ & TÀI SẢN ===== */
+  {id:'tb-line',lane:'tb',node:{name:'Dây chuyền',sub:'thiết bị · động cơ',icon:'fa-industry'},
+   title:'Nhìn một dây chuyền – biết ngay từng thiết bị, động cơ, tình trạng',sub:'Dây chuyền SVR 3L · SVR 10 · Ly tâm · Phụ trợ chung – theo công đoạn trên bản vẽ công nghệ',
+   scene:()=>`<div class="eqp-flow">${[['Tiếp nhận','HTN1-5 · MQM','ok'],['Đánh đông','41+24 mương','ok'],['Cán','C1–C4 · 50HP','ok'],['Cán cắt','CC · 120HP','warn'],['Sấy','Lò 3,5 t/h','ok'],['Ép – đóng gói','EK1-2 · RB1','ok']].map((s,i)=>(i?`<i class="fa-solid fa-chevron-right a" style="${D(i,.1,.25)}"></i>`:'')+`<div class="s ${s[2]}" style="${D(i,.2,.25)}"><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}</div>
+     <div class="eqp-card" style="${D(0,1.8,.3)}"><div class="h"><b class="mono">CN-CC</b> Máy cán cắt 510 (băm cốm)<span class="st warn">Sắp thay phụ tùng</span></div>
+      <div class="r"><span><i class="fa-solid fa-bolt"></i> Động cơ 120HP + 10HP</span><span>Chạy 16 h/ngày</span></div>
+      <div class="r"><span>Dao băm (thép SKD11)</span><span class="eqbar"><i style="width:98%"></i></span><b class="red">98%</b></div>
+      <div class="r"><span>Tồn kho dao băm</span><b>2 bộ · ô K-05</b></div></div>`,
+   points:[['Theo đúng bản vẽ dây chuyền','Mỗi thiết bị có ký hiệu (C1, CC, MLT6…), công đoạn, công suất, động cơ'],['Cố định hay thay thế','Hồ, mương, lò, bồn: tài sản cố định theo vị trí · dao, bạc đạn, curoa: phụ tùng theo giờ chạy'],['Trạng thái tức thời','Đang chạy · bảo trì · hỏng · dừng – tô màu ngay trên sơ đồ công đoạn']],
+   fields:[['Dây chuyền','3L · SVR10 · Ly tâm · Chung'],['Thiết bị','Ký hiệu theo bản vẽ'],['Động cơ','Serial · HP/kW · máy đang lắp'],['Nguồn','Bản vẽ mẫu – thay sau khảo sát']],
+   try:{page:'equip',tab:'line',label:'Xem dây chuyền thật'}},
+  {id:'tb-part',lane:'tb',node:{name:'Phụ tùng',sub:'giờ chạy · tồn',icon:'fa-gear'},
+   title:'Phụ tùng → lắp vào thành bộ phận thiết bị → hết giờ thì thay',sub:'Tuổi thọ tính theo giờ chạy và theo vật liệu · đến hạn là hệ thống báo và kiểm tra tồn kho',
+   scene:()=>`<div class="eqp-life">${[['fa-boxes-stacked','Phụ tùng trong kho','Tồn kho · lô · ô kệ'],['fa-file-export','Phiếu xuất BT','Ghi rõ máy nhận'],['fa-gears','Đang lắp trên máy','Giờ chạy · % định mức'],['fa-rotate','Tháo ra','Mài lại nhập kho / thanh lý']].map((s,i)=>(i?`<i class="fa-solid fa-arrow-right a" style="${D(i,.2,.35)}"></i>`:'')+`<div style="${D(i,.3,.35)}"><i class="fa-solid ${s[0]}"></i><b>${s[1]}</b><small>${s[2]}</small></div>`).join('')}</div>
+     <div class="eqp-tbl">${[['LT-MLT6','Bạc đạn trục đứng','104%','red','Máy dừng – tồn 1 bộ'],['CN-CC','Dao băm SKD11','98%','warn','Chờ duyệt PX-2612-049'],['CT-CM2','Dao cắt miếng (thép 9CrSi)','101%','red','Đang bảo trì – tồn 2 bộ'],['CN-C2','Trục cán rãnh (thép 40Cr)','91%','warn','Tồn 1 cặp – cần đặt thêm']].map((r,i)=>`<div class="r" style="${D(i,1.5,.3)}"><b class="mono">${r[0]}</b><span>${r[1]}</span><span class="eqbar ${r[3]}"><i style="width:${Math.min(100,parseInt(r[2]))}%"></i></span><b>${r[2]}</b><small>${r[4]}</small></div>`).join('')}</div>`,
+   points:[['Phân định rõ','Trong kho là phụ tùng (hàng tồn) · lắp vào là bộ phận của thiết bị · động cơ quản lý riêng theo serial'],['Định mức theo vật liệu','Dao thép SKD11 khác thép C45 · bạc đạn SKF khác loại thường – tuổi thọ khác nhau'],['Thay đúng lúc, đủ hàng','Bấm "Yêu cầu thay": đủ tồn thì tạo phiếu xuất BT, thiếu thì đề xuất mua']],
+   fields:[['Đếm giờ','Giờ chạy theo ca / đồng hồ'],['Cảnh báo','≥75% theo dõi · ≥90% đặt hàng'],['Chứng từ','PX loại BT – xuất thay thế'],['Lịch sử','Lắp · tháo · sửa · quấn lại']],
+   try:{page:'equip',tab:'part',label:'Xem kế hoạch thay phụ tùng'}},
+  {id:'tb-norm',lane:'tb',node:{name:'Định mức',sub:'QĐ 31 · tài sản',icon:'fa-scale-balanced'},
+   title:'Định mức tiêu hao theo QĐ 31 & tài sản – CCDC – bảo hộ',sub:'Hóa chất, điện, nước, gas theo tấn sản phẩm từng tháng · tài sản nông trường, văn phòng · cấp phát BHLĐ · kiểm định',
+   scene:()=>`<div class="eqp-tbl">${[['Axit formic – SVR 3L · T11','4–5 kg/t','4,53','ok'],['Gas LPG – SVR 3L · T10','19–21 kg/t','22,7','red'],['Điện – SVR 10 · T11','≤ 180 kWh/t','187,2','red'],['Axit phosphoric – SVR 10 · T11','0,4–0,6 kg/t','0,52','ok']].map((r,i)=>`<div class="r" style="${D(i,.2,.3)}"><span>${r[0]}</span><small>ĐM ${r[1]}</small><b class="${r[3]==='red'?'red':''}">${r[2]}</b><span class="st ${r[3]==='red'?'red':''}">${r[3]==='red'?'Vượt ĐM':'Đạt'}</span></div>`).join('')}</div>
+     <div class="eqp-chips">${[['fa-truck-pickup','Xe, máy kéo, máy bơm','Nông trường / đội'],['fa-computer','Máy tính, máy chiếu, tủ lạnh, bàn ghế','Văn phòng'],['fa-helmet-safety','Quần áo, ủng, mũ, khẩu trang','Cấp theo đội / năm'],['fa-clipboard-check','Cân, xe nâng, bồn NH₃','Lịch kiểm định']].map((c,i)=>`<div style="${D(i,1.6,.25)}"><i class="fa-solid ${c[0]}"></i><b>${c[1]}</b><small>${c[2]}</small></div>`).join('')}</div>`,
+   points:[['Đúng văn bản ngành','Định mức theo QĐ 31/QĐ-HĐQTCSVN (02/03/2021) – thực tế từng tháng so với khoảng cho phép'],['Đủ mọi loại hàng','Phân bón, hóa chất, bảo hộ, tài sản nông trường & văn phòng, thành phẩm – chung một danh mục mã VRG'],['Tài sản có người giữ','Mã tài sản, đơn vị sử dụng, người phụ trách, tình trạng, kiểm định đến hạn']],
+   fields:[['Định mức','Theo tấn SP · theo tháng'],['Danh mục','193 mã VRG theo nhóm – dây chuyền'],['Tài sản','TSCĐ ≥ ngưỡng · CCDC'],['BHLĐ','Định mức / người / năm']],
+   try:{page:'equip',tab:'norm',label:'Xem định mức thực tế'}},
+
   /* ===== KẾT QUẢ ===== */
   {id:'trace',lane:'end',node:{name:'Truy xuất',sub:'EUDR',icon:'fa-route'},
    title:'Truy xuất EUDR: từ container về vùng trồng',sub:'Một cú bấm dựng toàn bộ chuỗi và kiểm tra hồ sơ không phá rừng',
@@ -207,7 +233,7 @@ const Present = (() => {
    fields:[['KPI','Chính xác tồn · COA · EUDR'],['Phân tích','ABC · theo kho · theo nhóm'],['Định kỳ','Ngày · tuần · tháng'],['Dữ liệu biểu đồ','Mẫu minh họa']],
    try:{page:'report',label:'Xem báo cáo'}},
   {id:'road',lane:'end',node:{name:'Lộ trình',sub:'17 tuần',icon:'fa-flag-checkered'},
-   title:'Lộ trình áp dụng thực tế cho DAKLAORUCO',sub:'Đề xuất 17 tuần đến go-live, mở rộng tích hợp tháng 5–6 – tinh chỉnh sau khảo sát',
+   title:'Lộ trình áp dụng thực tế – ECOTECH 2A',sub:'Đề xuất 17 tuần đến go-live, mở rộng tích hợp tháng 5–6 – tinh chỉnh sau khảo sát',
    scene:()=>`<div class="rm">${PHASES.map((p,i)=>`<div class="p" style="${D(i,.3,.5)}"><div class="d" style="border-color:${p.c}"></div><div class="c"><i class="fa-solid ${p.ico}" style="color:${p.c}"></i><b>GĐ${p.n}. ${p.t}</b><small>${p.w}</small><em>${p.o}</em></div></div>`).join('')}</div>`,
    points:[['Nghiệm thu từng giai đoạn','Mỗi giai đoạn có đầu ra và biên bản ký xác nhận'],['Chạy song song 4 tuần','Bỏ sổ sách cũ chỉ khi số liệu đã khớp'],['Hypercare 4 tuần sau go-live','Kỹ sư Ecotech 2A theo sát vận hành']],
    fields:[['Khảo sát','2 tuần'],['Cấu hình + dữ liệu','5 tuần'],['Đào tạo + UAT','2 tuần'],['Song song + go-live','8 tuần'],['Tích hợp','Tháng 5–6']],
@@ -215,9 +241,10 @@ const Present = (() => {
   {id:'cta',lane:'end',node:{name:'Hợp tác',sub:'bước tiếp theo',icon:'fa-handshake'},
    title:'Bước tiếp theo cùng Ecotech 2A',sub:'Chọn phạm vi triển khai phù hợp – bắt đầu bằng khảo sát thực tế tại kho',
    scene:()=>`<div class="cta">${[['Gói Kho vật tư','Kho NT Sầu riêng + Kho Vật tư NM',['Nhập – xuất – tồn – sơ đồ kho','Định mức cấp phát, Min/ROP','MSDS & hạn dùng hóa chất','Kiểm kê ABC, đếm mù']],['Gói Kho thành phẩm','Kho Thành phẩm Nhà máy',['Nhập theo mẻ, khu chờ kiểm','KCS, COA, bồn latex','Container, seal, ra cổng','Truy xuất lô']],['Gói Trọn bộ + EUDR','Cả 3 kho + tích hợp',['Toàn bộ 2 gói','Trạm cân, KCS, sản xuất','WebGIS / EUDR Trace','Kế toán (giai đoạn 6)']]].map((p,i)=>`<div class="pk ${i===2?'hot':''}" style="${D(i,.2,.3)}"><b>${p[0]}</b><small>${p[1]}</small><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-     <div class="bigq">Sẵn sàng <span>khảo sát 3 kho của DAKLAORUCO</span> để chốt phạm vi?</div>
-     <div style="text-align:center;color:#6b7280;font-size:13px;animation:sceneIn .8s both 2s">Phạm vi, thời gian và chi phí được đề xuất cụ thể sau khảo sát.</div>`,
-   points:[['Nền tảng đã vận hành trong ngành cao su','Trạm cân, KCS, sản xuất, EUDR Trace của Ecotech 2A'],['Bắt đầu nhỏ, mở rộng dần','Có thể triển khai từng kho'],['Dữ liệu thuộc về DAKLAORUCO','Xuất toàn bộ bất kỳ lúc nào']],
+     <div class="bigq">Sẵn sàng <span>khảo sát 3 kho thực tế</span> để chốt phạm vi?</div>
+     <div style="text-align:center;color:#6b7280;font-size:13px;animation:sceneIn .8s both 2s">Phạm vi, thời gian và chi phí được đề xuất cụ thể sau khảo sát.</div>
+     <div class="cta-qr">${Codes.qr(APP_URL,104)}<div><b><i class="fa-solid fa-mobile-screen"></i> Quét QR để tự trải nghiệm hệ thống</b><span class="mono">${APP_URL}</span><small>Dùng camera điện thoại hoặc Zalo – mở ngay trên trình duyệt, không cần cài đặt</small></div></div>`,
+   points:[['Nền tảng đã vận hành trong ngành cao su','Trạm cân, KCS, sản xuất, EUDR Trace của Ecotech 2A'],['Bắt đầu nhỏ, mở rộng dần','Có thể triển khai từng kho'],['Dữ liệu thuộc về khách hàng','Xuất toàn bộ bất kỳ lúc nào']],
    fields:[['Bước 1','Khảo sát 3 kho'],['Bước 2','Chốt phạm vi & lộ trình'],['Bước 3','Ký hợp đồng – triển khai'],['Liên hệ','Ecotech 2A, JSC']],
    try:{page:'home',label:'Trải nghiệm hệ thống'}}
   ];
@@ -227,6 +254,7 @@ const Present = (() => {
     vt:{name:'Kho vật tư',c:'c-vt',tab:'Kho vật tư'},
     tp:{name:'Kho thành phẩm',c:'c-tp',tab:'Kho thành phẩm'},
     ks:{name:'Kiểm soát kho',c:'c-ks',tab:'Kiểm soát kho'},
+    tb:{name:'Thiết bị & tài sản',c:'c-tb',tab:'Thiết bị & tài sản'},
     end:{name:'Kết quả & lộ trình',c:'c-end'}
   };
 
@@ -239,7 +267,7 @@ const Present = (() => {
       <div class="pv-map" id="pvMap"></div>
       <div class="pv-body"><div class="pv-panel"><div class="pv-vhead" id="pvVH"></div><div class="pv-scroll" id="pvScene"></div><div class="pv-timer" id="pvTimer"></div></div>
        <div class="pv-panel"><div class="pv-dh" id="pvDH"></div><div class="pv-scroll" id="pvDetail" style="overflow:auto"></div></div></div>
-      <div class="pv-foot"><div class="pv-tabs"><button class="active"><i class="fa-solid fa-warehouse"></i>DAKLAORUCO WMS</button></div>
+      <div class="pv-foot"><div class="pv-tabs"><button class="active"><i class="fa-solid fa-warehouse"></i>ECOTECH 2A WMS</button></div>
        <div class="pv-progress"><i id="pvProg"></i></div><span id="pvCnt" style="color:#fff;font-weight:800;font-size:13px;white-space:nowrap"></span>
        <div class="pv-chap" id="pvChap"></div>
        <div class="pv-ctrl"><button class="b ic" onclick="Present.full()" title="Toàn màn hình (F)"><i class="fa-solid fa-expand"></i></button><button class="b" id="pvPlay" onclick="Present.toggle()"></button><button class="b" id="pvBack" onclick="Present.back()"><i class="fa-solid fa-arrow-left"></i>Quay lại</button><button class="b go" onclick="Present.next()">Tiếp theo<i class="fa-solid fa-arrow-right"></i></button></div></div></div>`;
@@ -261,7 +289,7 @@ const Present = (() => {
     const side=l=>STEPS.map((s,i)=>s.lane===l?node(s,i):'').join('');
     const laneSteps=STEPS.map((s,i)=>({s,i})).filter(x=>x.s.lane===lane);
     return `<div class="pv-side">${side('intro')}</div><div class="pv-fork"></div>
-     <div class="pv-lanes"><div class="pv-lane-head"><span class="pv-lane-title">Quy trình kho</span>${['vt','tp','ks'].map(l=>`<button class="pv-lane-tab ${l===lane?'active':''}" data-lane="${l}" onclick="Present.lane('${l}')">${LANES[l].tab}</button>`).join('')}</div>
+     <div class="pv-lanes"><div class="pv-lane-head"><span class="pv-lane-title">Quy trình kho</span>${['vt','tp','ks','tb'].map(l=>`<button class="pv-lane-tab ${l===lane?'active':''}" data-lane="${l}" onclick="Present.lane('${l}')">${LANES[l].tab}</button>`).join('')}</div>
       <div class="pv-lane-body">${laneSteps.map((x,k)=>(k?`<span class="pv-arrow ${x.i<=idx?'done':''}"></span>`:'')+node(x.s,x.i)).join('')}</div></div>
      <div class="pv-fork"></div><div class="pv-side">${side('end')}</div>`;
   }
@@ -306,7 +334,7 @@ const Present = (() => {
   function open(key){
     shell();let i=0;
     if(key!=null){const byId=STEPS.findIndex(s=>s.id===key);i=byId>=0?byId:Math.max(0,STEPS.findIndex(s=>s.lane===key))}
-    idx=i;hist=[];playing=true;const ln=STEPS[i].lane;if(['vt','tp','ks'].includes(ln))LANE_SHOWN=ln;
+    idx=i;hist=[];playing=true;const ln=STEPS[i].lane;if(['vt','tp','ks','tb'].includes(ln))LANE_SHOWN=ln;
     $('#pv').classList.add('open');document.documentElement.classList.add('flow-present');render();
   }
   function close(){clearTimeout(timer);const el=$('#pv');if(!el)return;el.classList.remove('open');document.documentElement.classList.remove('flow-present');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});el.classList.remove('full')}
@@ -314,7 +342,7 @@ const Present = (() => {
   function next(){if(idx<STEPS.length-1)go(idx+1)}
   function back(){if(hist.length){idx=hist.pop();render()}else if(idx>0){idx--;render()}}
   function toggle(){playing=!playing;render()}
-  function lane(l,jump){if(['vt','tp','ks'].includes(l))LANE_SHOWN=l;const i=STEPS.findIndex(s=>s.lane===l);if(jump||['vt','tp','ks'].includes(l))go(i)}
+  function lane(l,jump){if(['vt','tp','ks','tb'].includes(l))LANE_SHOWN=l;const i=STEPS.findIndex(s=>s.lane===l);if(jump||['vt','tp','ks','tb'].includes(l))go(i)}
   function full(){const el=$('#pv');if(!document.fullscreenElement){(el.requestFullscreen?el.requestFullscreen():Promise.reject()).then(()=>el.classList.add('full')).catch(()=>el.classList.toggle('full'))}else{document.exitFullscreen().catch(()=>{});el.classList.remove('full')}}
   function tryIt(){const t=STEPS[idx].try;close();if(t.page==='map'){openMap('TPNM')}else go_(t.page,t.tab);toast(`Đang ở màn hình thật: <b>${esc(t.label)}</b>. Mở lại trình chiếu bằng nút TRÌNH CHIẾU.`)}
   const go_=(p,t)=>window.go(p,t);

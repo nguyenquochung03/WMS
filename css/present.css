@@ -44,7 +44,7 @@
 .pv-panel{background:#fff;border-radius:16px;overflow:hidden;position:relative;min-height:0;display:flex;flex-direction:column}
 .pv-vhead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 16px 10px;border-bottom:1px solid #eef0f3}
 .pv-vhead .ln{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--p6);padding:3px 10px;border-radius:999px;white-space:nowrap}
-.pv-vhead.c-intro .ln{background:#059669}.pv-vhead.c-vt .ln{background:#0b7046}.pv-vhead.c-tp .ln{background:#d97706}.pv-vhead.c-ks .ln{background:#1d5fa8}.pv-vhead.c-end .ln{background:#7c3aed}
+.pv-vhead.c-intro .ln{background:#059669}.pv-vhead.c-vt .ln{background:#0b7046}.pv-vhead.c-tp .ln{background:#d97706}.pv-vhead.c-ks .ln{background:#1d5fa8}.pv-vhead.c-end .ln{background:#7c3aed}.pv-vhead.c-tb .ln{background:#b45309}
 .pv-vhead b{font-size:21px;color:#13261d}
 .pv-vhead small{color:#6b7b73;font-size:13px;flex-basis:100%}
 .pv-scroll{flex:1 1 auto;min-height:0;overflow:hidden;padding:14px 16px;position:relative}
@@ -364,3 +364,27 @@
 .cdx-flow .ch{background:#f3faf6;border:1.5px solid #a7dcbd;border-radius:12px;padding:8px;text-align:center}
 .cdx-flow .ch i{color:#0b7046;font-size:18px;display:block;margin-bottom:2px}.cdx-flow .ch b{display:block;font-size:14px;color:#075c39}.cdx-flow .ch span{font-size:11px;color:#55665e}
 .cdx-scan{padding-bottom:54px}.cdx-scan .tag2 span{display:block;white-space:nowrap;font-size:10px;margin-top:2px}
+
+/* ---- Thiết bị & tài sản ---- */
+.eqp-flow,.eqp-life{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.eqp-flow .s,.eqp-life>div,.eqp-card,.eqp-tbl .r,.eqp-chips>div{opacity:0;animation:sceneIn .5s forwards;animation-delay:var(--d)}
+.eqp-flow .a,.eqp-life .a{align-self:center;color:#9aa8a1;opacity:0;animation:sceneIn .4s forwards;animation-delay:var(--d)}
+.eqp-flow .s{flex:1;min-width:92px;background:#fff;border:1px solid #e3e8e5;border-left:4px solid #16a34a;border-radius:9px;padding:8px 10px;display:flex;flex-direction:column;font-size:13px}
+.eqp-flow .s.warn{border-left-color:#d97706;background:#fff7e0}
+.eqp-flow .s small,.eqp-life small,.eqp-chips small,.eqp-tbl small{color:#6b7b73;font-size:11.5px}
+.eqp-card{background:#fff;border:1px solid #e3e8e5;border-radius:12px;padding:12px 14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.eqp-card .h{display:flex;gap:8px;align-items:center;font-size:15px;margin-bottom:8px}.eqp-card .h .st{margin-left:auto}
+.eqp-card .r{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:5px 0;border-top:1px dashed #e9eee9;font-size:13px}
+.eqp-life>div{flex:1;min-width:120px;background:#fff;border:1px solid #e3e8e5;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.eqp-life>div>i{color:#b45309;font-size:17px}
+.eqp-tbl{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.eqp-tbl .r{display:grid;grid-template-columns:90px 1.4fr 1fr 52px 1.3fr;gap:10px;align-items:center;background:#fff;border:1px solid #e3e8e5;border-radius:9px;padding:7px 10px;font-size:13px}
+.eqp-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.eqp-chips>div{background:#fff;border:1px solid #e3e8e5;border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:26px 1fr;column-gap:8px;font-size:13px}
+.eqp-chips>div>i{grid-row:span 2;color:#b45309;font-size:17px;align-self:center}
+.eqbar{display:inline-block;flex:1;min-width:70px;height:8px;border-radius:5px;background:#edf1ee;overflow:hidden}
+.eqbar i{display:block;height:100%;background:#16a34a}.eqbar.warn i{background:#d97706}.eqbar.red i{background:#dc2626}
+.eqp-card .eqbar i{background:#dc2626}
+
+.cta-qr{display:flex;gap:14px;align-items:center;justify-content:center;margin:12px auto 0;padding:10px 16px;max-width:560px;background:#fff;border:1px dashed #a7c7b6;border-radius:14px;animation:sceneIn .8s both 2.3s}
+.cta-qr>div{display:flex;flex-direction:column;gap:3px;font-size:13px}.cta-qr b{color:#065f46;font-size:15px}.cta-qr span{color:#1d5fa8;font-weight:700}.cta-qr small{color:#6b7280}

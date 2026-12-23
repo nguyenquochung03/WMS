@@ -481,7 +481,7 @@ function txGeo(lot){const c = txCtx(lot); downloadText(`EUDR_${lot}.geojson`, JS
 function exportEUDR(lot){
   const c = txCtx(lot);
   const o = {
-    dds_reference:c.dds, status:TX_LV[c.level][0], operator:'DAKLAORUCO', hs_code:c.latex ? '4001.10' : '4001.22', country_of_production:'LA',
+    dds_reference:c.dds, status:TX_LV[c.level][0], operator:'ECOTECH 2A', hs_code:c.latex ? '4001.10' : '4001.22', country_of_production:'LA',
     product:{code:c.item, name:IT(c.item).name, lot:c.lot, quantity:c.qty, unit:IT(c.item).uom, net_kg:Math.round(c.tpKg)},
     production:c.b ? {batch:c.b.id, line:c.b.line, date:c.b.date, input_dry_kg:Math.round(c.rawDry), yield_pct:+c.yld.toFixed(2)} : null,
     quality:c.qc ? {coa:c.qc.coa, date:c.qc.date, verdict:c.qc.verdict, results:c.qc.res} : null,
@@ -496,7 +496,7 @@ function exportEUDR(lot){
 function txPrint(lot){
   const c = txCtx(lot), lv = TX_LV[c.level], it = IT(c.item), ev = txEvents(c);
   openModal(`<i class="fa-solid fa-route"></i>Báo cáo truy xuất ${esc(lot)}`, `<div class="vch">
-   <div class="vch-h"><div class="vch-org"><span class="vch-logo"><i class="fa-solid fa-route"></i></span><div><b>DAKLAORUCO – Kho Thành phẩm</b><small>Hệ thống quản lý kho (WMS) · Truy xuất nguồn gốc & EUDR</small></div></div>
+   <div class="vch-h"><div class="vch-org"><span class="vch-logo"><i class="fa-solid fa-route"></i></span><div><b>ECOTECH 2A – Kho Thành phẩm</b><small>Hệ thống quản lý kho (WMS) · Truy xuất nguồn gốc & EUDR</small></div></div>
     <div class="vch-t"><h2>BÁO CÁO TRUY XUẤT NGUỒN GỐC</h2><div>Lô: <b class="mono">${esc(lot)}</b> · Ngày lập ${dmy(today())}</div><div class="vch-bc">${BC(lot, {h:38, m:1.1})}</div></div>
     <div class="vch-qr">${QR(Codes.payload('LOT', lot, [c.item, c.b?.id || '']), 96)}<small>Quét để truy xuất</small></div></div>
    <div class="vch-info"><div><small>Sản phẩm</small><b>${esc(it.name)}</b></div><div><small>Sản lượng</small><b>${fmt(c.qty)} ${esc(it.uom)} · ${fmt(c.tpKg)} kg</b></div><div><small>Mẻ · ngày SX</small><b>${esc(c.b?.id || '—')} · ${dmy(c.b?.date)}</b></div><div><small>Kết luận</small><b class="${c.level === 'ok' ? 'green' : 'red'}">${lv[0]}</b></div>

@@ -1,5 +1,5 @@
 /* =========================================================
-   DAKLAORUCO WMS v1 – TỒN KHO · SƠ ĐỒ KHO · KIỂM KÊ & ĐIỀU CHUYỂN
+   ECOTECH 2A WMS v1 – TỒN KHO · SƠ ĐỒ KHO · KIỂM KÊ & ĐIỀU CHUYỂN
    ========================================================= */
 'use strict';
 

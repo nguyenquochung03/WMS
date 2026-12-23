@@ -1,5 +1,5 @@
 /* =========================================================
-   DAKLAORUCO WMS v1 – CHẤT LƯỢNG · TRUY XUẤT · BÁO CÁO · DANH MỤC · HỆ THỐNG · LỘ TRÌNH
+   ECOTECH 2A WMS v1 – CHẤT LƯỢNG · TRUY XUẤT · BÁO CÁO · DANH MỤC · HỆ THỐNG · LỘ TRÌNH
    ========================================================= */
 'use strict';
 
@@ -191,9 +191,9 @@ function rpSched(){
 let MD_G='',IMPORT_ROWS=null;
 RENDER.master = function(){
   const tab=tabOf('master','grp');let b='';
-  if(tab==='grp')b=mdGrp();if(tab==='item')b=mdItem();if(tab==='uom')b=mdUom();if(tab==='loc')b=mdLoc();if(tab==='src')b=mdSrc();if(tab==='grade')b=mdGrade();if(tab==='season')b=mdSeason();
+  if(tab==='grp')b=mdGrp();if(tab==='item')b=mdItem();if(tab==='uom')b=mdUom();if(tab==='loc')b=mdLoc();if(tab==='src')b=mdSrc();if(tab==='grade')b=mdGrade();if(tab==='season')b=mdSeason();if(tab==='vrg'&&typeof mdVrg==='function')b=mdVrg();
   return guide('Hướng dẫn danh mục','Dữ liệu gốc chuẩn hóa là nền tảng: <b>mã hàng in hoa không dấu</b> (VD: “Bộ bảo hộ-BVTV” → <b class="r">BHLD-BVTV</b>), quy đổi đơn vị, ô có mã QR, vùng trồng có tọa độ. <b>Kho / ô đang có tồn thì không được xóa.</b>','master','intro')+
-   pills('master',[{id:'grp',name:'Nhóm hàng'},{id:'item',name:'Mặt hàng'},{id:'uom',name:'Đơn vị & quy đổi'},{id:'loc',name:'Vị trí – QR'},{id:'src',name:'Nguồn cung – vùng trồng'},{id:'grade',name:'Tiêu chuẩn chất lượng'},{id:'season',name:'Kỳ tồn đầu'}])+b;
+   pills('master',[{id:'grp',name:'Nhóm hàng'},{id:'item',name:'Mặt hàng'},{id:'uom',name:'Đơn vị & quy đổi'},{id:'loc',name:'Vị trí – QR'},{id:'src',name:'Nguồn cung – vùng trồng'},{id:'grade',name:'Tiêu chuẩn chất lượng'},{id:'season',name:'Kỳ tồn đầu'},{id:'vrg',name:'Danh mục VRG'}])+b;
 };
 function mdGrp(){return `<div class="cats">${GROUPS.map(g=>{const n=S.items.filter(i=>i.grp===g.id).length;return `<div class="cat" onclick="MD_G='${g.id}';setTab('master','item')"><i class="fa-solid ${g.ico}" style="color:${g.color};background:${g.color}18"></i><div><b>${g.name}</b><small>${n} mặt hàng · mã ${g.id}</small></div></div>`}).join('')}</div>`}
 function mdItem(){
@@ -308,7 +308,7 @@ function syCfg(){
    <div class="fld"><label>Ngưỡng duyệt chênh lệch kiểm kê (USD)</label><input class="inp" type="number" value="${c.varTier}" onchange="cfgSet('varTier',+this.value)"></div>
    <div class="fld"><label>Cảnh báo hết hạn trước (ngày)</label><input class="inp" type="number" value="${c.expWarn}" onchange="cfgSet('expWarn',+this.value)"></div>
    <div class="fld s2"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${c.qcRequiredTP?'checked':''} onchange="cfgSet('qcRequiredTP',this.checked?1:0)"> Thành phẩm phải qua KCS trước khi được xuất</label></div></div>
-   <div class="alert warn mt12">Đơn vị tiền tệ cần thống nhất với kế toán DAKLAORUCO (LAK / USD / VND) trong giai đoạn khảo sát.</div></div>
+   <div class="alert warn mt12">Đơn vị tiền tệ cần thống nhất với kế toán đơn vị sử dụng (LAK / USD / VND) trong giai đoạn khảo sát.</div></div>
    <div class="card"><h3><i class="fa-solid fa-rotate-left"></i>Dữ liệu trình bày</h3><p class="muted">Mọi thao tác thử được lưu trên trình duyệt này. Khôi phục để trình bày lại từ đầu.</p><button class="btn dng" onclick="resetData()"><i class="fa-solid fa-rotate-left"></i>Khôi phục dữ liệu mẫu</button></div></div>`;
 }
 function cfgSet(k,v){if(!can('sys.admin'))return deny('sys.admin');S.cfg[k]=v;audit('Đổi cấu hình',`${k} = ${v}`);toast('Đã lưu cấu hình');render()}
@@ -318,7 +318,7 @@ function cfgSet(k,v){if(!can('sys.admin'))return deny('sys.admin');S.cfg[k]=v;au
    ========================================================= */
 const PHASES=[
   {n:0,t:'Khảo sát & chốt yêu cầu',w:'Tuần 1–2',ws:1,we:2,c:'#0ea5e9',ico:'fa-magnifying-glass',a:['Khảo sát 3 kho, quy trình nhập – xuất – kiểm kê hiện tại','Thu thập biểu mẫu, danh mục, mã hàng đang dùng','Chốt luồng duyệt, vai trò, ngưỡng giá trị','Chốt đơn vị tiền tệ & tích hợp ưu tiên'],o:'Tài liệu yêu cầu (BRD) được ký duyệt'},
-  {n:1,t:'Cấu hình & chuẩn hóa danh mục',w:'Tuần 3–5',ws:3,we:5,c:'#16a34a',ico:'fa-database',a:['Chuẩn hóa mã hàng (không dấu, không khoảng trắng)','Thiết lập 12 nhóm hàng, quy đổi đơn vị, Min/ROP/Max','Vẽ sơ đồ kho, đánh mã ô','Cấu hình quyền & luồng duyệt'],o:'Hệ thống cấu hình theo DAKLAORUCO'},
+  {n:1,t:'Cấu hình & chuẩn hóa danh mục',w:'Tuần 3–5',ws:3,we:5,c:'#16a34a',ico:'fa-database',a:['Chuẩn hóa mã hàng (không dấu, không khoảng trắng)','Thiết lập 12 nhóm hàng, quy đổi đơn vị, Min/ROP/Max','Vẽ sơ đồ kho, đánh mã ô','Cấu hình quyền & luồng duyệt'],o:'Hệ thống cấu hình theo đúng thực tế đơn vị'},
   {n:2,t:'Tồn đầu kỳ & dán QR ô',w:'Tuần 6–7',ws:6,we:7,c:'#ca8a04',ico:'fa-qrcode',a:['Kiểm kê toàn bộ 3 kho (đếm mù)','Import tồn đầu kỳ từ file','In & dán nhãn QR tại từng ô / kệ / bồn','Đối chiếu tồn với kế toán'],o:'Tồn đầu kỳ chính xác, ký biên bản'},
   {n:3,t:'Đào tạo theo vai trò & UAT',w:'Tuần 8–9',ws:8,we:9,c:'#7c3aed',ico:'fa-chalkboard-user',a:['Đào tạo 9 vai trò theo kịch bản thực tế','Thao tác trên điện thoại / máy tính bảng tại kho','Nghiệm thu chức năng (UAT) theo checklist','Chỉnh sửa theo góp ý'],o:'Biên bản UAT, người dùng tự thao tác được'},
   {n:4,t:'Chạy song song',w:'Tuần 10–13',ws:10,we:13,c:'#2563eb',ico:'fa-code-compare',a:['Vận hành đồng thời hệ thống & sổ sách cũ','Đối chiếu tồn hằng tuần','Kiểm kê ABC tuần đầu tiên trên hệ thống','Xử lý phát sinh, tinh chỉnh tham số'],o:'Chênh lệch giữa 2 cách ghi chép ≤ 0,5%'},
@@ -327,7 +327,7 @@ const PHASES=[
 ];
 RENDER.roadmap = function(){
   const wk=Array.from({length:24},(_,i)=>i+1);
-  return guide('Lộ trình áp dụng thực tế cho DAKLAORUCO','Đây là <b>đề xuất</b> dựa trên kinh nghiệm triển khai của Ecotech 2A; thời gian và phạm vi sẽ <b class="r">tinh chỉnh sau khảo sát</b> tại kho nông trường và nhà máy.','roadmap','road')+
+  return guide('Lộ trình áp dụng thực tế – ECOTECH 2A','Đây là <b>đề xuất</b> dựa trên kinh nghiệm triển khai của Ecotech 2A; thời gian và phạm vi sẽ <b class="r">tinh chỉnh sau khảo sát</b> tại kho nông trường và nhà máy.','roadmap','road')+
   `<div class="hero-main mb12" style="border-radius:16px;padding:20px 24px"><div class="eb">LỘ TRÌNH ĐỀ XUẤT · 17 TUẦN ĐẾN GO-LIVE · MỞ RỘNG THÁNG 5–6</div><h2 style="margin:6px 0">Từ khảo sát đến vận hành thật – có nghiệm thu từng giai đoạn</h2><p style="margin:0">Mỗi giai đoạn có đầu ra rõ ràng và biên bản ký xác nhận. Không “bật công tắc” một lần: chạy song song 4 tuần để đảm bảo số liệu khớp trước khi bỏ sổ sách cũ.</p></div>
   <div class="card mb12"><div class="road"><div class="tl">${PHASES.map((p,i)=>`<div class="ph" style="animation:popIn .5s ${i*.12}s both"><div class="dot" style="border-color:${p.c};color:${p.c}">${p.n}</div><div class="box"><div class="wk">${p.w}</div><b><i class="fa-solid ${p.ico}" style="color:${p.c}"></i> ${p.t}</b><ul>${p.a.map(x=>`<li>${x}</li>`).join('')}</ul><div class="out"><i class="fa-solid fa-flag"></i> ${p.o}</div></div></div>`).join('')}</div></div></div>
   <div class="card mb12"><h3><i class="fa-solid fa-chart-gantt"></i>Biểu đồ Gantt (tuần)</h3><div style="overflow-x:auto"><div class="gantt" style="min-width:1100px"><div class="gh" style="text-align:left;padding-left:10px">Giai đoạn</div>${wk.map(w=>`<div class="gh">T${w}</div>`).join('')}
@@ -342,7 +342,7 @@ RENDER.roadmap = function(){
    <div class="card"><h3><i class="fa-solid fa-rocket"></i>Checklist go-live</h3>${['Biên bản UAT đã ký','Nhãn QR đã dán 100% ô','Thiết bị (điện thoại / máy in nhãn) sẵn sàng','Tồn hệ thống khớp thực tế ≥ 99,5%','Kênh hỗ trợ (hotline / nhóm chat) hoạt động','Quy trình dự phòng khi mất mạng'].map(x=>`<label style="display:flex;gap:8px;padding:5px 0"><input type="checkbox"> ${x}</label>`).join('')}</div>
    <div class="card"><h3><i class="fa-solid fa-headset"></i>Mô hình hỗ trợ</h3><div class="tasks"><div class="task"><div class="bd"><b>Hypercare 4 tuần sau go-live</b><small>Kỹ sư theo dõi hằng ngày, xử lý phát sinh nhanh</small></div></div><div class="task"><div class="bd"><b>Hỗ trợ từ xa</b><small>Hotline, nhóm chat, điều khiển từ xa</small></div></div><div class="task"><div class="bd"><b>Rà soát định kỳ</b><small>Đánh giá KPI hằng quý, đề xuất cải tiến</small></div></div></div></div></div>
   <div class="card"><h3><i class="fa-solid fa-triangle-exclamation"></i>Rủi ro & biện pháp</h3><div class="twrap"><table class="t"><thead><tr><th>Rủi ro</th><th>Mức</th><th>Biện pháp</th></tr></thead><tbody>${[['Tồn đầu kỳ sai lệch','Cao','Kiểm kê mù 100% trước go-live, đối chiếu kế toán, ký biên bản'],['Người dùng quen sổ tay, ngại thay đổi','Trung bình','Đào tạo theo vai trò, giao diện đơn giản như hệ thống đang dùng, chạy song song 4 tuần'],['Mạng internet tại nông trường yếu','Trung bình','Thiết kế nhẹ, hỗ trợ thao tác offline và đồng bộ lại'],['Mã hàng trùng / không chuẩn','Trung bình','Quy tắc mã bắt buộc, rà soát danh mục ở GĐ1'],['Thiếu dữ liệu vùng trồng cho EUDR','Cao','Ưu tiên tích hợp WebGIS, khóa lô tự động khi thiếu hồ sơ'],['Tích hợp phần mềm bên thứ ba chậm','Thấp','Tách GĐ6; WMS vận hành độc lập được, xuất file trong lúc chờ']].map(r=>`<tr><td class="fw8">${r[0]}</td><td><span class="st ${r[1]==='Cao'?'red':r[1]==='Trung bình'?'warn':'gray'}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
-   <div class="factions"><span class="muted">Ecotech 2A · đề xuất lộ trình cho DAKLAORUCO</span><div class="r"><button class="btn pri" onclick="Present.open('road')"><i class="fa-solid fa-display"></i>Xem trình chiếu tổng kết</button></div></div></div>`;
+   <div class="factions"><span class="muted">ECOTECH 2A · đề xuất lộ trình áp dụng</span><div class="r"><button class="btn pri" onclick="Present.open('road')"><i class="fa-solid fa-display"></i>Xem trình chiếu tổng kết</button></div></div></div>`;
 };
 
 /* =========================================================

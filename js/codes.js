@@ -74,6 +74,6 @@ const Codes = (function(){
   }
   function esc0(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
   /* nội dung chuẩn hóa: tiền tố hệ thống | loại | mã | thông tin phụ */
-  function payload(kind, id, extra){return ['DLR-WMS',kind,id].concat(extra||[]).join('|')}
+  function payload(kind, id, extra){return ['E2A-WMS',kind,id].concat(extra||[]).join('|')}
   return {code128, qr, encode, payload};
 })();

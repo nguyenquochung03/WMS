@@ -1,5 +1,5 @@
 /* =========================================================
-   DAKLAORUCO WMS v1 – DỮ LIỆU MẪU (chỉ phục vụ trình bày)
+   ECOTECH 2A WMS v1 – DỮ LIỆU MẪU (chỉ phục vụ trình bày)
    Mọi số liệu là giả lập; khi triển khai thật sẽ lấy từ khảo sát.
    ========================================================= */
 'use strict';
@@ -325,7 +325,7 @@ function seedData(){
   _extendSeed({L,stock,batches,rawLots,qc,receipts,issues,transfers,counts,ledger,audit});
   _massBalance(batches,rawLots,qc);
   return {
-    ver:4, cells, stock, batches, rawLots, qc, receipts, issues, transfers, counts, ledger, audit, seasons, integrations, flows, monthly,
+    ver:5, cells, stock, batches, rawLots, qc, receipts, issues, transfers, counts, ledger, audit, seasons, integrations, flows, monthly,
     cfg:{currency:'USD',lak:21900,fefo:1,varTier:100,expWarn:60,qcRequiredTP:1},
     seq:{PN:40,PX:50,CO:5,KK:5,COA:20,S:sid}
   };
