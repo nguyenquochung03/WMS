@@ -696,3 +696,38 @@ tr.rowbad td{background:var(--r1)}
 .hero-qr small{display:block;color:#0b4d33;font-size:10.5px;font-weight:700;line-height:1.25;margin-top:3px}
 .hero-main .eb,.hero-main h2,.hero-main>p{padding-right:120px}
 @media(max-width:700px){.hero-qr{display:none}.hero-main .eb,.hero-main h2,.hero-main>p{padding-right:0}.btn-qrlink{display:none}}
+
+/* ---------- Sơ đồ dây chuyền ---------- */
+.pills-sep{display:inline-flex;align-items:center;gap:6px;margin:0 6px 0 14px;padding-left:14px;border-left:2px solid var(--line);font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eqm-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;align-items:start}
+@media(max-width:1400px){.eqm-grid{grid-template-columns:1fr}}
+.map.eqm{background-color:#fbfdfc}
+.eqm .zone{position:absolute;border:2px dashed;border-radius:10px;background:rgba(255,255,255,.55)}
+.eqm .zone .zt{position:absolute;top:-11px;left:12px;color:#fff;padding:2px 10px;font-weight:800;font-size:11px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.eqm-arr{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.eqm-arr path{fill:none;stroke:#0ea5e9;stroke-width:3;stroke-dasharray:8 6;animation:eqmFlow 1.2s linear infinite}
+@keyframes eqmFlow{to{stroke-dashoffset:-28}}
+.eqm-title{position:absolute;left:20px;top:8px;font-weight:800;color:var(--ink);font-size:13px}
+.eqm-title small{font-weight:500;color:var(--muted);margin-left:10px}
+.eqb{position:absolute;border:1.5px solid #64748b;border-radius:6px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px 3px;overflow:hidden;line-height:1.15;transition:transform .12s,box-shadow .12s;z-index:2}
+.eqb:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.18);z-index:5}
+.eqb b{font-size:12px;font-weight:900;color:#0f172a}.eqb small{font-size:9.5px;color:#334155}
+.eqb.sh-c{border-radius:50%}.eqb.sh-tank{border-radius:14px 14px 6px 6px}
+.eqb.fixed{background-image:repeating-linear-gradient(45deg,rgba(148,163,184,.25) 0 4px,transparent 4px 9px)}
+.eqb.sh-ditch{justify-content:flex-start;padding-top:10px;background-image:repeating-linear-gradient(0deg,rgba(14,116,144,.18) 0 2px,transparent 2px 9px)}
+.eqb-big{margin-top:auto;margin-bottom:auto;font-size:22px;font-weight:900;color:#0e7490}
+.eqb-big small{font-size:11px;font-weight:500}
+.eqb-oven{display:flex;gap:2px;width:100%;height:20px;margin-top:4px}.eqb-oven i{flex:1;background:rgba(234,88,12,.35);border-radius:2px}
+.eqb-ic{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-top:1px}
+.eqb-ic em{font-style:normal;font-size:9.5px;font-weight:800;background:#fff7ed;color:#b45309;border-radius:4px;padding:0 3px;white-space:nowrap}
+.eqb-ic em.r{background:#dc2626;color:#fff}.eqb-ic em.w{background:#f59e0b;color:#fff}.eqb-ic em.b{background:#1d5fa8;color:#fff}
+.eqb.s-run{border-color:#16a34a;background-color:#ecfdf3}.eqb.s-maint{border-color:#d97706;background-color:#fff7e0}
+.eqb.s-fault{border-color:#dc2626;background-color:#fdecec;animation:eqmPulse 1.4s infinite}.eqb.s-idle{border-color:#94a3b8;background-color:#f1f5f9}
+.eqb.p-ok{border-color:#16a34a;background-color:#ecfdf3}.eqb.p-blue{border-color:#1f6fe5;background-color:#e8f1fd}.eqb.p-warn{border-color:#d97706;background-color:#fff7e0}.eqb.p-red{border-color:#dc2626;background-color:#fdecec}.eqb.p-none{border-color:#cbd5e1;background-color:#f8fafc}
+.eqb.h-1{background-color:#fef9c3;border-color:#ca8a04}.eqb.h-2{background-color:#fde68a;border-color:#d97706}.eqb.h-3{background-color:#fdba74;border-color:#ea580c}.eqb.h-4{background-color:#f87171;border-color:#b91c1c}
+.legend .sw.eqb{display:inline-block;width:16px;height:12px;border-radius:3px;padding:0;animation:none}
+.eqb.hl{outline:4px solid #7c3aed;outline-offset:2px;animation:blink 1s 5;z-index:6}
+@keyframes eqmPulse{50%{box-shadow:0 0 0 5px rgba(220,38,38,.25)}}
+.eqm-kho{position:absolute;display:flex;gap:10px;align-items:center;justify-content:center;border:2px solid #7c3aed;border-radius:10px;background:#f3edff;color:#5b21b6;cursor:pointer;z-index:2}
+.eqm-kho i{font-size:22px}.eqm-kho small{display:block;color:#6b7b73;font-size:11px}.eqm-kho:hover{background:#ede4ff}
+.eqm-side .t{min-width:0;width:100%}.eqm-side .t td,.eqm-side .t th{padding:6px 8px}.eqm-side .twrap{overflow-x:hidden}

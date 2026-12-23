@@ -199,7 +199,7 @@ const Present = (() => {
       <div class="r"><span>Tồn kho dao băm</span><b>2 bộ · ô K-05</b></div></div>`,
    points:[['Theo đúng bản vẽ dây chuyền','Mỗi thiết bị có ký hiệu (C1, CC, MLT6…), công đoạn, công suất, động cơ'],['Cố định hay thay thế','Hồ, mương, lò, bồn: tài sản cố định theo vị trí · dao, bạc đạn, curoa: phụ tùng theo giờ chạy'],['Trạng thái tức thời','Đang chạy · bảo trì · hỏng · dừng – tô màu ngay trên sơ đồ công đoạn']],
    fields:[['Dây chuyền','3L · SVR10 · Ly tâm · Chung'],['Thiết bị','Ký hiệu theo bản vẽ'],['Động cơ','Serial · HP/kW · máy đang lắp'],['Nguồn','Bản vẽ mẫu – thay sau khảo sát']],
-   try:{page:'equip',tab:'line',label:'Xem dây chuyền thật'}},
+   try:{page:'map',line:'CN',label:'Mở sơ đồ dây chuyền thật'}},
   {id:'tb-part',lane:'tb',node:{name:'Phụ tùng',sub:'giờ chạy · tồn',icon:'fa-gear'},
    title:'Phụ tùng → lắp vào thành bộ phận thiết bị → hết giờ thì thay',sub:'Tuổi thọ tính theo giờ chạy và theo vật liệu · đến hạn là hệ thống báo và kiểm tra tồn kho',
    scene:()=>`<div class="eqp-life">${[['fa-boxes-stacked','Phụ tùng trong kho','Tồn kho · lô · ô kệ'],['fa-file-export','Phiếu xuất BT','Ghi rõ máy nhận'],['fa-gears','Đang lắp trên máy','Giờ chạy · % định mức'],['fa-rotate','Tháo ra','Mài lại nhập kho / thanh lý']].map((s,i)=>(i?`<i class="fa-solid fa-arrow-right a" style="${D(i,.2,.35)}"></i>`:'')+`<div style="${D(i,.3,.35)}"><i class="fa-solid ${s[0]}"></i><b>${s[1]}</b><small>${s[2]}</small></div>`).join('')}</div>
@@ -344,7 +344,7 @@ const Present = (() => {
   function toggle(){playing=!playing;render()}
   function lane(l,jump){if(['vt','tp','ks','tb'].includes(l))LANE_SHOWN=l;const i=STEPS.findIndex(s=>s.lane===l);if(jump||['vt','tp','ks','tb'].includes(l))go(i)}
   function full(){const el=$('#pv');if(!document.fullscreenElement){(el.requestFullscreen?el.requestFullscreen():Promise.reject()).then(()=>el.classList.add('full')).catch(()=>el.classList.toggle('full'))}else{document.exitFullscreen().catch(()=>{});el.classList.remove('full')}}
-  function tryIt(){const t=STEPS[idx].try;close();if(t.page==='map'){openMap('TPNM')}else go_(t.page,t.tab);toast(`Đang ở màn hình thật: <b>${esc(t.label)}</b>. Mở lại trình chiếu bằng nút TRÌNH CHIẾU.`)}
+  function tryIt(){const t=STEPS[idx].try;close();if(t.line&&typeof eqmOpen==='function'){eqmOpen(t.line)}else if(t.page==='map'){openMap('TPNM')}else go_(t.page,t.tab);toast(`Đang ở màn hình thật: <b>${esc(t.label)}</b>. Mở lại trình chiếu bằng nút TRÌNH CHIẾU.`)}
   const go_=(p,t)=>window.go(p,t);
 
   return {open,close,go,next,back,toggle,lane,full,tryIt,STEPS};
