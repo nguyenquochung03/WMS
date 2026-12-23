@@ -60,7 +60,25 @@ const EQ_ITEMS = [
   {code:'BHLD-NUTTAI',name:'Nút tai chống ồn',grp:'BHLD',uom:'đôi',wh:'VTNM',min:100,rop:200,max:1200,price:0.4,abc:'C',vrg:'AT.CH.05.003'},
   {code:'BHLD-MATNA',name:'Mặt nạ phòng độc lọc NH₃',grp:'BHLD',uom:'cái',wh:'VTNM',min:4,rop:8,max:30,price:22,abc:'C',vrg:'AT.CH.05.004'},
   {code:'BHLD-PHIN',name:'Phin lọc khí NH₃ (thay định kỳ)',grp:'BHLD',uom:'cái',wh:'VTNM',min:10,rop:20,max:80,price:6,abc:'C',vrg:'AT.CH.05.004'},
-  {code:'BHLD-AOMUA',name:'Áo mưa công nhân',grp:'BHLD',uom:'cái',wh:'NTSR',min:20,rop:40,max:200,price:3,abc:'C'}
+  {code:'BHLD-AOMUA',name:'Áo mưa công nhân',grp:'BHLD',uom:'cái',wh:'NTSR',min:20,rop:40,max:200,price:3,abc:'C'},
+  {code:'PT-XICH-80',name:'Xích tải bước 80 (xích đẩy thùng sấy, VST)',grp:'PT',uom:'m',wh:'VTNM',min:6,rop:10,max:40,price:45,abc:'B',vrg:'PT.CH.07.005'},
+  {code:'PT-NHONG-Z17',name:'Nhông xích Z17/Z30 (bộ)',grp:'PT',uom:'bộ',wh:'VTNM',min:1,rop:2,max:6,price:60,abc:'C',vrg:'PT.CH.07.005'},
+  {code:'PT-BD-6208',name:'Bạc đạn 6208-2RS (con lăn, động cơ nhỏ)',grp:'PT',uom:'vòng',wh:'VTNM',min:12,rop:24,max:80,price:7,abc:'C',vrg:'PT.CH.07.001'},
+  {code:'PT-CONLAN-89',name:'Con lăn băng tải Ø89 × 600',grp:'PT',uom:'cái',wh:'VTNM',min:6,rop:10,max:30,price:22,abc:'C',vrg:'PT.CH.07.005'},
+  {code:'PT-GIAC-RB',name:'Bộ tay gắp / giác hút robot',grp:'PT',uom:'bộ',wh:'VTNM',min:1,rop:1,max:3,price:380,abc:'A',vrg:'PT.CH.07.005'},
+  {code:'PT-CB-QUANG',name:'Cảm biến quang / tiệm cận (robot, băng tải, dò KL)',grp:'PT',uom:'cái',wh:'VTNM',min:4,rop:6,max:20,price:55,abc:'B',vrg:'PT.CH.07.004'},
+  {code:'PT-BT-PVC',name:'Băng tải PVC máy dò kim loại',grp:'PT',uom:'m',wh:'VTNM',min:4,rop:6,max:16,price:38,abc:'C',vrg:'PT.CT.03.005'},
+  {code:'PT-DIA-CAT',name:'Đĩa cắt máy cắt mủ Ø400',grp:'PT',uom:'cái',wh:'VTNM',min:1,rop:2,max:5,price:120,abc:'B',vrg:'PT.CH.07.005'},
+  {code:'PT-LOADCELL',name:'Loadcell cân (bành 50 kg / cân ô tô 30 t)',grp:'PT',uom:'cái',wh:'VTNM',min:1,rop:2,max:6,price:85,abc:'B',vrg:'PT.CH.07.004'},
+  {code:'PT-MANG-BDL',name:'Màng + van bi bơm định lượng axit',grp:'PT',uom:'bộ',wh:'VTNM',min:2,rop:3,max:8,price:140,abc:'B',vrg:'PT.CT.03.004'},
+  {code:'PT-PHOT-BOM',name:'Phớt cơ khí bơm (bộ)',grp:'PT',uom:'bộ',wh:'VTNM',min:3,rop:5,max:15,price:35,abc:'C',vrg:'PT.CT.03.004'},
+  {code:'PT-PISTON-BCA',name:'Bộ piston + gioăng bơm cao áp',grp:'PT',uom:'bộ',wh:'VTNM',min:1,rop:1,max:3,price:95,abc:'C',vrg:'PT.LT.02.001'},
+  {code:'PT-LOC-MN',name:'Bộ lọc gió + lọc dầu + lọc tách máy nén khí',grp:'PT',uom:'bộ',wh:'VTNM',min:1,rop:2,max:6,price:110,abc:'B',vrg:'VT.CH.07.001'},
+  {code:'PT-LOC-MPD',name:'Bộ lọc nhớt + lọc nhiên liệu máy phát',grp:'PT',uom:'bộ',wh:'VTNM',min:1,rop:2,max:6,price:48,abc:'C',vrg:'VT.CH.07.001'},
+  {code:'PT-BONG-GOM',name:'Bông gốm cách nhiệt lò sấy',grp:'PT',uom:'m²',wh:'VTNM',min:10,rop:20,max:60,price:18,abc:'C',vrg:'PT.CT.04.001'},
+  {code:'PT-CONTACTOR',name:'Contactor + relay nhiệt tủ điện động cơ',grp:'PT',uom:'cái',wh:'VTNM',min:6,rop:10,max:40,price:42,abc:'B',vrg:'PT.CH.07.004'},
+  {code:'DD-TAM-CHIA',name:'Tấm chia mương đánh đông (nhôm)',grp:'PT',uom:'tấm',wh:'VTNM',min:50,rop:100,max:400,price:6,abc:'C',vrg:'DD.CN.02.001'},
+  {code:'PT-MANG-QT',name:'Bộ điện cực + dung dịch chuẩn trạm quan trắc',grp:'PT',uom:'bộ',wh:'VTNM',min:1,rop:1,max:3,price:260,abc:'B',vrg:'TN.KC.01.009'},
 ];
 /* mã VRG cho các mặt hàng đã có */
 const EQ_VRG_OLD = {'AXIT-FORMIC':'HC.CN.02.001','NH3-LONG':'HC.CH.01.001','BAO-PE':'BB.CH.03.001','PALLET-GO':'BB.CH.03.005','LOC-DAU-XN':'PT.CH.07.000','DAY-CUROA-B60':'PT.CH.07.005','GANG-TAY':'AT.CH.05.002'};
@@ -84,8 +102,28 @@ const PTPL = {
   lytam:[{it:'PT-DIA-MLT',q:1,life:9000},{it:'PT-BD-MLT',q:1,life:4500},{it:'PT-GIOANG-MLT',q:1,life:1200}],
   khuay:[{it:'PT-BD-6310',q:2,life:10000}],
   xenang:[{it:'LOC-DAU-XN',q:1,life:250}],
-  maynen:[{it:'PT-BD-6310',q:2,life:8000}]
+  maynen:[{it:'PT-BD-6310',q:2,life:8000}],
+  xich:[{it:'PT-XICH-80',q:12,life:8000},{it:'PT-NHONG-Z17',q:1,life:6000},{it:'PT-BD-6208',q:4,life:9000}],
+  vst:[{it:'PT-XICH-80',q:8,life:7000},{it:'PT-BD-6208',q:4,life:9000}],
+  robot:[{it:'PT-GIAC-RB',q:1,life:3000},{it:'PT-CB-QUANG',q:4,life:6000}],
+  conlan:[{it:'PT-CONLAN-89',q:6,life:10000},{it:'PT-BD-6208',q:12,life:9000}],
+  dkl:[{it:'PT-BT-PVC',q:4,life:6000},{it:'PT-CB-QUANG',q:2,life:8000}],
+  catmu:[{it:'PT-DIA-CAT',q:1,life:1500,mats:[['Thép SKD11',1500],['Thép 65Mn',950]]},{it:'VT-DAU-TL',q:40,life:4000}],
+  can:[{it:'PT-LOADCELL',q:1,life:15000}],
+  canoto:[{it:'PT-LOADCELL',q:4,life:30000}],
+  dinhluong:[{it:'PT-MANG-BDL',q:2,life:3000},{it:'PT-PHOT-BOM',q:1,life:5000}],
+  bom:[{it:'PT-PHOT-BOM',q:1,life:4000},{it:'PT-BD-6310',q:2,life:8000}],
+  bomcao:[{it:'PT-PISTON-BCA',q:1,life:2500},{it:'PT-PHOT-BOM',q:1,life:4000}],
+  maynenkhi:[{it:'PT-LOC-MN',q:1,life:2000},{it:'PT-BD-6310',q:2,life:16000}],
+  mpd:[{it:'PT-LOC-MPD',q:1,life:250}],
+  losay2:[{it:'PT-LUOI-THUNG',q:10,life:12000},{it:'PT-BONG-GOM',q:20,life:20000}],
+  tkm:[{it:'PT-BD-6208',q:2,life:9000}],
+  quantrac:[{it:'PT-MANG-QT',q:1,life:2000}],
+  muong:[{it:'DD-TAM-CHIA',q:1950,life:16000}]
 };
+/* gán mẫu phụ tùng cho thiết bị chưa có (theo ký hiệu bản vẽ) */
+const EQ_TPL_ADD={'XĐT':'xich','VST':'vst','RB1':'robot','RB2':'robot','BTCLÔV':'conlan','BTCLDĐ':'conlan','BTCB':'conlan','BTCL':'conlan','DKL':'dkl','MCM':'catmu',
+  'W1-3':'can','W1-2':'can','HTĐĐ':'dinhluong','BCA':'bomcao','MNK1-2':'maynenkhi','MPD':'mpd','SCS':'losay2','TKM1-2':'tkm','QTTD':'quantrac','CANOTO':'canoto','MBM':'bom','MBH':'bom','MĐĐ':'muong'};
 
 /* ---------------- THIẾT BỊ THEO BẢN VẼ ----------------
    E(dc, công đoạn, ký hiệu, tên, mã VRG, SL, động cơ [[HP, vai trò, truyền động]], tùy chọn)
@@ -308,6 +346,11 @@ function eqSeed(S){
   put('VTNM','BHLD-QUANAO','V-01',120);put('VTNM','BHLD-UNG','V-01',70);put('VTNM','BHLD-MU','V-01',45);put('VTNM','BHLD-NUTTAI','V-01',150);
   put('VTNM','BHLD-MATNA','V-01',6);put('VTNM','BHLD-PHIN','V-01',10);
   put('NTSR','BHLD-AOMUA','C-03',40);
+  /* phụ tùng bổ sung theo danh mục VRG */
+  put('VTNM','PT-XICH-80','K-02',24);put('VTNM','PT-NHONG-Z17','K-02',3);put('VTNM','PT-BD-6208','K-03',48);put('VTNM','PT-CONLAN-89','M-02',14);
+  put('VTNM','PT-GIAC-RB','K-06',1);put('VTNM','PT-CB-QUANG','K-01',9);put('VTNM','PT-BT-PVC','M-02',8);put('VTNM','PT-DIA-CAT','K-05',3);
+  put('VTNM','PT-LOADCELL','K-01',3);put('VTNM','PT-MANG-BDL','K-06',4);put('VTNM','PT-PHOT-BOM','K-06',7);put('VTNM','PT-PISTON-BCA','K-07',1);
+  put('VTNM','PT-LOC-MN','K-07',2);put('VTNM','PT-LOC-MPD','K-07',3);put('VTNM','PT-BONG-GOM','M-01',30);put('VTNM','PT-CONTACTOR','K-01',16);put('VTNM','PT-MANG-QT','K-07',1);put('VTNM','DD-TAM-CHIA','BB-03',320);
 
   /* thiết bị – động cơ – phụ tùng đang lắp */
   const eq=[],motors=[],parts=[],hist=[];
@@ -333,15 +376,17 @@ function eqSeed(S){
         motors.push({id:mid,eq:id,hp:m[0],kw:+hpKw(m[0]).toFixed(1),role:m[1]||'Động cơ',drive:m[2]||'',serial:`ĐC-${m[0]}HP-${String(2000+mh%7000)}`,
           hours:runH,since:install[r.dc],st:'ok',megger:_addDays(today(),-(20+mh%160)),ins:+(40+mh%180).toFixed(0)});
       });
-      (PTPL[r.tpl]||[]).forEach((t,j)=>{
+      const tpl=r.tpl&&!EQ_TPL_ADD[r.sym]?r.tpl:(EQ_TPL_ADD[r.sym]||r.tpl);e.tpl=tpl;
+      [...(PTPL[tpl]||[]),...(r.m.length?[{it:'PT-CONTACTOR',q:r.m.length,life:15000}]:[])].forEach((t,j)=>{
         const mats=t.mats||null;const mat=mats?mats[(h+j)%3===2?1:0]:null;const life=mat?mat[1]:t.life;
         const key=id+'|'+t.it;const f=forced[key]??(0.12+((h*(j+3))%70)/100);
         const hours=Math.round(life*f);
         parts.push({id:`${id}-P${j+1}`,eq:id,it:t.it,q:t.q,life,mat:mat?mat[0]:null,hours,inst:_addDays(today(),-hours/LN(r.dc).rate)});
         /* lịch sử thay trước đó: tuổi thọ thực tế đạt được */
-        const nPrev=(h+j)%3===0?2:1;let d=_addDays(today(),-hours/LN(r.dc).rate);
-        for(let n=0;n<nPrev;n++){const act=Math.round(life*(0.84+((h+n*13+j*7)%32)/100));
-          hist.push({date:d,eq:id,it:t.it,q:t.q,mat:mat?mat[0]:null,life,act,by:'Tổ cơ điện',doc:null,note:n?'Thay theo kế hoạch':'Thay theo giờ chạy'});
+        const nPrev=2+(h+j)%3;let d=_addDays(today(),-hours/LN(r.dc).rate);
+        for(let n=0;n<nPrev&&d>install[r.dc];n++){const act=Math.round(life*(0.84+((h+n*13+j*7)%32)/100));
+          const pm=(n===1&&mats&&(h%2))?mats[1]:mat;
+          hist.push({date:d,eq:id,it:t.it,q:t.q,mat:pm?pm[0]:null,life:pm?pm[1]:life,act:pm&&pm!==mat?Math.round(pm[1]*(0.84+((h+n*13+j*7)%32)/100)):act,by:['Tổ cơ điện','Tổ cơ khí','Tổ cơ điện – ca 2'][(h+n)%3],doc:null,note:pm&&pm!==mat?'Đổi sang '+mat[0]+' do tuổi thọ vật liệu cũ thấp':n?'Thay theo kế hoạch':'Thay theo giờ chạy'});
           d=_addDays(d,-act/LN(r.dc).rate)}
       });
     });
@@ -362,15 +407,43 @@ function eqSeed(S){
   /* các phiếu xuất thay thế đã hoàn tất (có thẻ kho) */
   const histIss=[
     {id:'PX-2611-037',date:'2026-11-20',eq:'CT-CM3',item:'PT-DC-75HP',qty:1,cell:'M-02',lot:'SN-DC75-2309-114',p:'Thay động cơ chính máy cắt miếng CM3 – DC mủ tạp'},
-    {id:'PX-2612-031',date:'2026-12-04',eq:'CN-C4',item:'PT-CUROA-C120',qty:5,cell:'K-04',p:'Thay bộ curoa máy cán 510 số 4 – DC mủ nước'},
-    {id:'PX-2612-035',date:'2026-12-09',eq:'LT-MLT3',item:'PT-BD-MLT',qty:1,cell:'K-07',p:'Thay bạc đạn trục đứng máy ly tâm MLT3'},
-    {id:'PX-2612-039',date:'2026-12-14',eq:'CT-CC1',item:'PT-LUOI-BAM',qty:2,cell:'K-05',p:'Thay lưới sàng máy cán cắt CC1 – DC mủ tạp'}
+    {id:'PX-2612-091',date:'2026-12-04',eq:'CN-C4',item:'PT-CUROA-C120',qty:5,cell:'K-04',p:'Thay bộ curoa máy cán 510 số 4 – DC mủ nước'},
+    {id:'PX-2612-092',date:'2026-12-09',eq:'LT-MLT3',item:'PT-BD-MLT',qty:1,cell:'K-07',p:'Thay bạc đạn trục đứng máy ly tâm MLT3'},
+    {id:'PX-2612-093',date:'2026-12-14',eq:'CT-CC1',item:'PT-LUOI-BAM',qty:2,cell:'K-05',p:'Thay lưới sàng máy cán cắt CC1 – DC mủ tạp'}
   ];
   histIss.forEach(x=>{
     S.issues.push({id:x.id,wh:'VTNM',type:'BT',dept:'Tổ cơ điện – bảo trì',purpose:x.p,date:x.date,status:'done',doneAt:x.date+' 15:30',by:'Tổ cơ điện',
       lines:[{item:x.item,qty:x.qty,picks:[{sid:null,lot:x.lot||null,cell:x.cell,qty:x.qty}]}],eqReq:{eq:x.eq,it:x.item}});
     S.ledger.push({t:x.date+' 15:30',doc:x.id,wh:'VTNM',item:x.item,lot:x.lot||null,cell:x.cell,qin:0,qout:x.qty,by:'Thủ kho VT',note:`Cấp thay thế ${x.eq}`});
   });
+  /* phiếu xuất BT đã hoàn tất cho các lần thay trong 240 ngày gần đây (có thẻ kho) */
+  const cellOf=it=>(S.stock.find(l=>l.wh==='VTNM'&&l.item===it)||{}).cell||'K-01';
+  const monthSeq={};
+  (()=>{const w=hist.filter(x=>!x.doc&&x.date>=_addDays(today(),-240)&&x.date<today());const has=new Set(w.map(x=>x.eq));
+    eq.forEach(e=>{if(has.has(e.id))return;const last=hist.filter(x=>x.eq===e.id&&!x.doc&&x.date<today()).sort((a,b)=>b.date.localeCompare(a.date))[0];if(last)w.push(last)});return w})().sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>{
+    const ym=x.date.slice(2,4)+x.date.slice(5,7);monthSeq[ym]=(monthSeq[ym]||100)+1;const id=`PX-${ym}-${monthSeq[ym]}`;x.doc=id;
+    const e=eq.find(q=>q.id===x.eq);const it=S.items.find(i=>i.code===x.it)||{name:x.it};const c=cellOf(x.it);
+    S.issues.push({id,wh:'VTNM',type:'BT',dept:'Tổ cơ điện – bảo trì',purpose:`Thay ${it.name.split('(')[0].trim()} – ${e.sym} ${e.name} (${LN(e.dc).short})`,date:x.date,status:'done',doneAt:x.date+' 14:'+String(10+_hs(id)%49).padStart(2,'0'),by:x.by,
+      lines:[{item:x.it,qty:x.q,picks:[{sid:null,lot:null,cell:c,qty:x.q}]}],eqReq:{eq:x.eq,it:x.it}});
+    S.ledger.push({t:x.date+' 14:00',doc:id,wh:'VTNM',item:x.it,lot:null,cell:c,qin:0,qout:x.q,by:'Thủ kho VT',note:`Cấp thay thế ${x.eq}`});
+  });
+  /* nhật ký bảo dưỡng – kiểm tra – sửa chữa 12 tháng */
+  const maint=[];const M=(date,e,kind,work,by,dur,o)=>maint.push(Object.assign({date,eq:e.id,kind,work,by,dur},o||{}));
+  eq.forEach(e=>{const h=_hs(e.id+'bd');const ms=motors.filter(m=>m.eq===e.id);const off=h%28;
+    for(let k=0;k<12;k++){const d=_addDays(today(),-(off+k*30));if(d<e.since)break;
+      if(ms.length){if(k%3===0)M(d,e,'BD','Tra mỡ ổ bi động cơ, vệ sinh quạt làm mát','Tổ cơ điện',1,{it:'VT-MO-CN',q:+(0.2*ms.length).toFixed(1)});
+        if(k%6===1)M(d,e,'KT',`Đo cách điện ${ms.length} động cơ (megger 500 V) – đạt ≥ 20 MΩ`,'Tổ cơ điện',0.5);
+        if(k%3===2&&e.tpl)M(d,e,'BD',['can510','cankeo','quat','bangtai'].includes(e.tpl)?'Kiểm tra, căng chỉnh curoa – khe hở trục':e.tpl==='xich'||e.tpl==='vst'?'Kiểm tra độ chùng xích, bôi trơn xích':'Kiểm tra rung, tiếng ồn, siết bulông chân đế','Tổ cơ khí',1)}
+      else if(e.fixed){if(k%3===0)M(d,e,'BD',/Hồ|Mương|Bồn/.test(e.name)?'Vệ sinh, súc rửa, kiểm tra rò rỉ':/Lò/.test(e.name)?'Vệ sinh khoang sấy, kiểm tra bông gốm, cửa lò':'Kiểm tra tổng quát','Tổ sản xuất',2);
+        if(k===7&&/Hồ|Mương/.test(e.name))M(d,e,'BD','Sơn lại lớp epoxy chống axit thành hồ / mương','Tổ cơ khí',16)}
+      else if(k%3===0)M(d,e,'KT',e.insp?'Kiểm tra mẫu chuẩn / hiệu chuẩn nội bộ – đạt':'Kiểm tra tình trạng hoạt động – bình thường','Phòng KCS / Tổ điện',0.5)}
+    if(e.inspLast)M(e.inspLast,e,'HC',`${e.insp[0]} – đạt, cấp tem kiểm định`,'Đơn vị kiểm định được cấp phép',2);
+    if(ms.length&&h%3!==0){const n=1+h%2;for(let k=0;k<n;k++){const d=_addDays(today(),-(15+(h*(k+7))%330));
+      const sc=[['Kẹt vật liệu, dừng máy xử lý',1.5],['Nhảy relay nhiệt động cơ – kiểm tra, reset, đo dòng',1],['Rò dầu hộp số – thay phớt, châm dầu',3],['Đứt curoa giữa ca – thay mới',1],['Mất tín hiệu cảm biến – vệ sinh, chỉnh lại',0.5],['Bulông chân đế lỏng gây rung – siết lại, căn chỉnh',2]][(h+k)%6];
+      M(d,e,'SC',sc[0],'Tổ cơ điện – trực ca',sc[1],{down:sc[1]})}}
+  });
+  S.eqMaint=maint.sort((a,b)=>b.date.localeCompare(a.date));
+
   /* đề nghị thay thế đang chờ duyệt (đến hạn 98%) */
   S.issues.unshift({id:'PX-2612-049',wh:'VTNM',type:'BT',dept:'Tổ cơ điện – bảo trì',purpose:'Thay dao băm máy cán cắt CC – DC mủ nước (đã chạy 98% định mức giờ)',
     date:'2026-12-19',status:'wait',by:'Cơ khí – bảo trì',lines:[{item:'PT-DAO-BAM',qty:1}],eqReq:{eq:'CN-CC',it:'PT-DAO-BAM'}});
@@ -415,7 +488,7 @@ function eqSeed(S){
     {date:'2026-06-20',team:'D-1',item:'BHLD-AOMUA',qty:26,doc:'PX-2606-021'},{date:'2026-06-20',team:'D-2',item:'BHLD-AOMUA',qty:24,doc:'PX-2606-021'},
     {date:'2026-07-01',team:'T-CAN',item:'BHLD-QUANAO',qty:22,doc:'PX-2607-003'},{date:'2026-07-01',team:'T-SAY',item:'BHLD-QUANAO',qty:18,doc:'PX-2607-003'}
   ];
-  Object.assign(S,{eq,motors,parts,eqHist:hist.sort((a,b)=>b.date.localeCompare(a.date)),assets,ppeLog,ver:5});
+  Object.assign(S,{eq,motors,parts,eqHist:hist.sort((a,b)=>b.date.localeCompare(a.date)),assets,ppeLog,ver:6});
   S.cfg.ppeNext='2027-01-05';S.cfg.tscdMin=1200;
 }
 function _expand(sym,qty){
@@ -502,6 +575,7 @@ function eqModal(id){
        <td>${dmy(p.inst)}</td><td class="${partPct(p)>=100?'red fw8':''}">${partPct(p)>=100?'Quá hạn':dmy(partDue(p))}</td>
        <td class="tr ${av<p.q?'red fw8':'green fw8'}">${fmt(av)} ${esc(IT(p.it).uom)}</td>
        <td class="nowrap">${pend?`<span class="st blue">${esc(pend.id)} · ${IS_ST[pend.status][0]}</span>`:partPct(p)>=75?bp('eq.req','Đề nghị thay',call('eqReq',p.id),'sm org','fa-file-circle-plus'):''}</td></tr>`}).join('')}</tbody></table></div>`:empty('Không có phụ tùng thay thế theo giờ chạy')}</div>
+   ${eqMaintCard(e)}
    <div class="grid g2"><div class="card"><h3><i class="fa-solid fa-clock-rotate-left"></i>Lịch sử thay thế<span class="sp"></span><span class="cntb">${hs.length}</span></h3>${hs.length?`<div class="twrap" style="max-height:230px"><table class="t" style="min-width:0"><thead><tr><th>Ngày</th><th>Phụ tùng</th><th class="tr">Tuổi thọ thực tế</th><th>Chứng từ</th></tr></thead><tbody>${hs.map(h=>`<tr><td>${dmy(h.date)}</td><td>${esc(IT(h.it).name)}${h.mat?`<br><small class="muted">${esc(h.mat)}</small>`:''}</td><td class="tr"><b class="${h.act<h.life*0.9?'red':h.act>h.life?'green':''}">${fmt(h.act)} h</b><br><small class="muted">ĐM ${fmt(h.life)} h · ${fmt(h.act/h.life*100,0)}%</small></td><td>${h.doc?docLink(h.doc):'<span class="muted">Sổ bảo trì</span>'}${h.note?`<br><small class="muted">${esc(h.note)}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`:empty()}</div>
     <div class="card"><h3><i class="fa-solid fa-file-export"></i>Phiếu xuất kho cho thiết bị<span class="sp"></span><span class="cntb">${issues.length}</span></h3>${issues.length?`<div class="tasks">${issues.map(i=>`<div class="task ${i.status==='done'?'':'warn'}"><span class="dot"></span><div class="bd"><b>${docLink(i.id)} · ${esc(i.lines.map(l=>l.item+' × '+fmt(l.qty)).join(', '))}</b><small>${dmy(i.date)} · ${esc(i.purpose)}</small></div>${st(IS_ST,i.status)}</div>`).join('')}</div>`:empty('Chưa có phiếu xuất cho thiết bị này')}</div></div>
    <div class="factions"><span class="muted"><i class="fa-solid fa-qrcode"></i> Tem QR dán trên thân máy – quét để mở nhanh thiết bị</span><div class="r">${typeof eqmOpen==='function'?`<button class="btn out" onclick="eqmOpen('${e.dc}','${e.id}')"><i class="fa-solid fa-map-location-dot"></i>Xem trên sơ đồ</button>`:''}${bp('eq.edit',e.status==='run'?'Báo hỏng / dừng máy':'Xác nhận chạy lại',call('eqToggle',e.id),e.status==='run'?'dng':'grn',e.status==='run'?'fa-triangle-exclamation':'fa-circle-play')}<button class="btn" onclick="closeModal()">Đóng</button></div></div>`,{w:'min(1180px,100%)'});
@@ -697,3 +771,21 @@ function mdVrg(){
     if(can('as.edit')||can('eq.edit')){const n=(S.eq||[]).concat(S.assets||[]).filter(x=>x.insp&&x.insp[1]&&daysTo(_addDays(x.inspLast,x.insp[1]*30.4))<=30).length;if(n)T.push({cls:'warn',ico:'fa-certificate',t:`${n} thiết bị đến hạn kiểm định ≤ 30 ngày`,s:'Cân, xe nâng, bình áp lực, thiết bị KCS',page:'equip',tab:'insp'})}
     return T};
 })();
+
+/* nhật ký bảo dưỡng – kiểm tra – hiệu chuẩn – sửa chữa của thiết bị */
+const MT_KIND={BD:['Bảo dưỡng','blue'],KT:['Kiểm tra',''],HC:['Kiểm định / hiệu chuẩn','pur'],SC:['Sửa chữa sự cố','red']};
+function eqMaintCard(e){
+  const ms=(S.eqMaint||[]).filter(m=>m.eq===e.id);const y1=_addDays(today(),-365);const yr=ms.filter(m=>m.date>=y1);
+  const down=yr.reduce((a,m)=>a+(m.down||0),0);const nSC=yr.filter(m=>m.kind==='SC').length;const mh=yr.reduce((a,m)=>a+(m.dur||0),0);
+  const runY=e.hours!=null?LN(e.dc).rate*300:null;
+  return `<div class="card mb12"><h3><i class="fa-solid fa-toolbox"></i>Nhật ký bảo dưỡng – kiểm tra – sửa chữa (12 tháng)<span class="sp"></span>
+   ${Object.entries(MT_KIND).map(([k,v])=>`<span class="st ${v[1]}" style="margin-left:6px">${v[0]}: ${yr.filter(m=>m.kind===k).length}</span>`).join('')}</h3>
+   <div class="grid g4 mb12" style="gap:8px">
+    <div class="kpi blue"><i class="fa-solid fa-list-check"></i><div><small>Lượt công việc</small><strong>${yr.length}</strong><span>${fmt(mh,1)} giờ công</span></div></div>
+    <div class="kpi ${nSC>1?'red':'grn'}"><i class="fa-solid fa-triangle-exclamation"></i><div><small>Sự cố dừng máy</small><strong>${nSC}</strong><span>${fmt(down,1)} giờ dừng</span></div></div>
+    <div class="kpi grn"><i class="fa-solid fa-gauge-high"></i><div><small>Độ sẵn sàng</small><strong>${runY?fmt(100-down/runY*100,1)+'%':'—'}</strong><span>theo giờ kế hoạch</span></div></div>
+    <div class="kpi pur"><i class="fa-solid fa-hourglass-half"></i><div><small>MTBF</small><strong>${runY&&nSC?fmt(runY/nSC,0)+' h':'—'}</strong><span>thời gian giữa 2 sự cố</span></div></div></div>
+   ${ms.length?`<div class="twrap" style="max-height:240px"><table class="t"><thead><tr><th>Ngày</th><th>Loại</th><th>Nội dung công việc</th><th>Vật tư dùng</th><th class="tr">Giờ công</th><th class="tr">Giờ dừng</th><th>Thực hiện</th></tr></thead><tbody>
+   ${ms.map(m=>`<tr><td class="nowrap">${dmy(m.date)}</td><td><span class="st ${MT_KIND[m.kind][1]}">${MT_KIND[m.kind][0]}</span></td><td>${esc(m.work)}</td><td>${m.it?`${esc(IT(m.it).name.split('(')[0])} · ${fmt(m.q,1)} ${esc(IT(m.it).uom)}`:'—'}</td><td class="tr">${fmt(m.dur,1)}</td><td class="tr ${m.down?'red fw8':''}">${m.down?fmt(m.down,1):'—'}</td><td><small>${esc(m.by)}</small></td></tr>`).join('')}</tbody></table></div>`:empty('Chưa có nhật ký')}
+  </div>`;
+}

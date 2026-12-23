@@ -39,7 +39,7 @@ function moneyShort(usd){
 
 /* ---------------- lưu trữ ---------------- */
 function load(){
-  try{const raw=localStorage.getItem(STORE_KEY);if(raw){const o=JSON.parse(raw);if(o&&o.ver===5){S=o;return false}}}catch(e){}
+  try{const raw=localStorage.getItem(STORE_KEY);if(raw){const o=JSON.parse(raw);if(o&&o.ver===6){S=o;return false}}}catch(e){}
   S=seedData();S.items=clone(ITEMS);
   if(typeof eqSeed==='function')eqSeed(S);
   S.issues.filter(i=>['approved','picked','packed'].includes(i.status)).forEach(i=>allocate(i,true));
